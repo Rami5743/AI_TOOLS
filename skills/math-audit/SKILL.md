@@ -11,10 +11,11 @@ description: Mathematical audit of a paper that never edits the paper itself —
 
 Find the errors that matter: **statements that are false** and **proof steps that do not follow**. Everything else — typos, a missing hypothesis in a display that is stated correctly two lines up, an unjustified step that any reader fills in — is noise, and reporting it buries the real findings.
 
-Two rules frame the whole job:
+Three rules frame the whole job:
 
 - **Never touch the paper.** No file that belongs to the paper is edited or deleted, and the paper's own build is not run. The audit only *adds* the report; everything else in the repo is left exactly as it was.
 - **Every finding must survive an attempt to refute it.** The failure mode of this task is a long list of confident false alarms. Before a candidate goes in the report, try honestly to fix it; if it fixes in two lines, it was never a finding.
+- **The report goes in a file, never into the chat reply.** Long replies hit the client's output-token limit and are cut off mid-sentence, so a report pasted into chat is a report the user cannot read. The findings live in `math-audit.tex` and `math-audit.pdf`; the reply only points at them. See [Step 5](#step-5--compile-and-deliver) for what the reply may contain.
 
 Deliverables: `math-audit.tex` and `math-audit.pdf`, both in English, **committed to the paper's repository** and also handed to the user as two files.
 
@@ -125,6 +126,14 @@ Build in the scratch directory, so that the intermediate files never reach the r
 cd /tmp/math-audit && latexmk -pdf -interaction=nonstopmode math-audit.tex
 ```
 
-Fix errors until it builds cleanly — no LaTeX error, no unresolved reference, no overfull box — and check that the PDF exists and has the expected pages. Then copy `math-audit.tex` and `math-audit.pdf` into the repo, commit them in a single commit whose message names the findings in one line each, and push. Hand both files to the user as well, with a summary in chat that names the findings in one line each.
+Fix errors until it builds cleanly — no LaTeX error, no unresolved reference, no overfull box — and check that the PDF exists and has the expected pages. Then copy `math-audit.tex` and `math-audit.pdf` into the repo, commit them in a single commit whose message names the findings in one line each, and push. Hand both files to the user as well.
+
+### What the chat reply may contain
+
+The two files are the deliverable. The reply is a pointer to them, and it is capped at what fits comfortably in one screen: how many statements were audited, one line per finding (location, and the defect in a clause), whether a main result is affected, and where the files are. Nothing else.
+
+Never put in the reply, however short the report feels or however directly the user asks about a finding: the report's prose, a finding's full argument, a worked counterexample, the coverage table, or any LaTeX block copied from the report. If the user wants a finding discussed, answer that one question in a few lines and refer to the section of the report that carries the argument.
+
+If there is no repository to commit to — the input was a PDF, or the paper lives outside version control — the deliverable is still the pair of files, handed over through whatever file-delivery mechanism the session has. The absence of a repo is never a reason to move the report into the chat.
 
 Confirm before finishing: `git status --porcelain` in the repo shows the two report files and **nothing else** — no edit to the paper, and no `.aux`, `.log`, `.out`, `.fls`, `.fdb_latexmk` or backup file. If the repo has a `.gitignore`, check that it does not silently swallow `math-audit.pdf`; if it does, say so rather than committing only the `.tex`.
