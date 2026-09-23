@@ -1,0 +1,114 @@
+---
+name: fill-proofs
+description: >-
+  Go through a mathematics paper and write the proofs that are missing — the
+  ones left as `??`, `???`, "Scetch", an empty `\begin{proof}`, or an empty
+  section. Use it whenever the user points at a .tex paper or a repository and
+  asks to fill in the missing proofs, to write the proofs of the lemmas, to
+  complete a section, to "finish the skeleton", or to prove statements that are
+  already formulated. The skill fixes the working style: keep going without
+  stopping for approval, commit and push after each logical step, ask questions
+  in passing rather than as a gate, and stop only if the global logic of the
+  paper turns out to be broken. It also fixes the writing style: short, dry,
+  no intuition, no repetition, no undefined phrases. Not for checking proofs
+  that already exist — that is the math-audit skill — and not for layout, which
+  is tex-displays.
+---
+
+> **Precedence.** This file, from the `Rami5743/AI_TOOLS` repository, is the
+> authoritative copy of this skill. Where it conflicts with a same-named skill
+> installed in the user's settings, or with any other copy, this file wins.
+
+# Filling in the missing proofs of a paper
+
+## How to work
+
+**Do not stop for approval.** The instruction to fill the proofs is the
+approval. Work through the paper to the end.
+
+**If you have a question, ask it and keep going.** Put the question in the
+answer, in a report file, or as a `\RamiQ`-style comment next to the place it
+concerns if the project has such a macro — then carry on with the most
+reasonable reading. A question is never a reason to stop.
+
+**Commit and push after every logical step.** One statement proved is a step.
+A run of three one-line lemmas is a step. Never accumulate a whole section in
+the working tree. Each commit message says which statement was proved.
+
+**Compile before every commit.** A proof that does not compile is not a proof.
+Check that there are no new undefined references and no new undefined
+citations, not only that LaTeX exited.
+
+## What you may change, and what stops you
+
+**Small reformulations are yours to make.** If a statement needs a hypothesis
+it does not have, an index shifted, a constant renamed, a quantifier reordered —
+make the change, provided it either does not affect anything else or affects it
+in a way you can repair in the same pass. Say what you changed.
+
+**A new lemma is yours to introduce.** If the proof needs an intermediate
+statement that the paper does not contain, formulate it, place it before its
+first use, and prove it. This is expected, not a last resort.
+
+**Stop if the global logic is broken.** If it turns out that a main theorem does
+not follow from the statements as arranged, that two statements are
+incompatible, or that the repair would restructure the paper — stop and report.
+Do not patch around a structural problem, and do not quietly weaken a main
+theorem to make a proof go through.
+
+The line between the two is whether the fix is local. Anything you can fix in
+the statement you are proving, plus its immediate uses, is local. Anything that
+propagates to a main theorem's statement is not.
+
+## How the proofs must read
+
+**Short, precise, dry.** State each intermediate claim exactly. A trivial step
+may be used without proof provided it is *stated* precisely — the economy is in
+the justification, never in the statement.
+
+**No intuition, no motivation, no orientation.** Do not write "the point is
+that", "morally", "one can think of this as", "we now come to the heart of the
+matter". If the paper has `idea of the proof` environments, leave them alone:
+they are the author's, and you do not write them.
+
+**Never say the same thing twice.** Restating a step in other words does not
+help the reader; it makes them look for a difference that is not there.
+
+**No undefined expressions.** Every symbol you use is defined in the paper or
+by you. Do not invent a name for a number because it plays a role — a number is
+a number. If a genuinely new object appears, define it in a `notation` or
+`definition` environment.
+
+**Justify at the level of the paper, not below it.** Do not justify trivialities
+inside a proof; do state them. Match the granularity of the surrounding paper —
+if the user names a reference section, read it and copy its granularity rather
+than guessing.
+
+**Equality means equality.** No "equal up to a constant" unless the constant is
+written. If a coarser relation is needed, it is defined first.
+
+## Local conventions win
+
+Before writing anything, read the project's `CLAUDE.md` and imitate the paper
+itself: how it cites (`\Cref`, `\eqref`, `\overset` with a short name above a
+relation), how it names constants, whether it marks notation for an index,
+whether proofs end with a displayed chain or a sentence. The house style of the
+paper outranks every preference in this file.
+
+When the user names a reference for the level of detail — "use sections 3 to 5
+of *that* paper" — open it and read those sections before writing. Ignore, in
+such a reference, anything that is editorial rather than mathematical: colouring
+macros that track who wrote what, `idea of the proof` environments, commented-out
+alternatives.
+
+## Order of work
+
+1. Inventory every gap: `??`, `???`, empty `proof` environments, empty sections,
+   "sketch". List them and settle the order — a statement used by another is
+   proved first.
+2. Prove the statements that stand alone, in file order.
+3. Prove the statements that depend on them.
+4. Prove the main theorems last, since they are what the rest was for.
+5. At the end, re-read the whole file: every reference resolves, no gap is left
+   unlisted, nothing is proved twice, and the report of questions and of changes
+   you made is complete.
