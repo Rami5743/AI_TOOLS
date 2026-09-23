@@ -86,12 +86,40 @@ was wrong.
 | `אלגברת קווטרניונים אי־פריקה` | the quaternion division algebra | `אלגברת החילוק של הקווטרניונים` |
 | `ערכה` | valuation | `ולואציה` |
 | `רוויה` | saturated (subgroup) | `תת־חבורה שהמנה בה חסרת פיטול` |
+| `קורולר` | corollary | `מסקנה` |
 
 Two patterns run through the table. The first four are ordinary Hebrew words
 carrying an unrelated everyday meaning — `אופי` is a personality, `מדד` is an
-index or a measure — which is what makes them unrecoverable for the reader. The
-last two are cases where the right move was to admit the uncertainty rather than
-to pick the more scholarly-sounding option.
+index or a measure — which is what makes them unrecoverable for the reader. Then
+come two cases where the right move was to admit the uncertainty rather than to
+pick the more scholarly-sounding option. The last is the opposite failure: a
+transliteration where the Hebrew term is completely standard, which reads as not
+knowing the word.
+
+## The statement environments have standard Hebrew names
+
+These come up in every sentence of a conversation about a paper, and all of them
+are certain — use the Hebrew, never a transliteration:
+
+| environment | Hebrew |
+| --- | --- |
+| theorem | `משפט` |
+| proposition | `טענה` |
+| lemma | `למה` |
+| corollary | `מסקנה` |
+| definition | `הגדרה` |
+| notation | `סימון` |
+| remark | `הערה` |
+| proof | `הוכחה` |
+| claim | `טענה` (or `טענת עזר` for a claim inside a proof) |
+
+`למה` is itself a transliteration, but it is the established one — it is what is
+said and written — so it belongs in the first option, not the second. `קורולר`
+is not: `מסקנה` is the word.
+
+Note that `טענה` serves both *proposition* and *claim*. When a reply has to
+distinguish them, say `טענה` for the numbered environment and `טענת עזר` for an
+unnumbered claim inside a proof, rather than reaching for a transliteration.
 
 ## When the user corrects a term
 
