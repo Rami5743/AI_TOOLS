@@ -87,6 +87,24 @@ than guessing.
 **Equality means equality.** No "equal up to a constant" unless the constant is
 written. If a coarser relation is needed, it is defined first.
 
+**Steps and cases go in an `enumerate`, and each heading ends with a line
+break.** When a proof is broken into steps or into cases, do not write them as
+loose paragraphs — use
+
+```latex
+\begin{enumerate}[{Step} 1.]
+\item Heading of the first step\\
+The first step.
+\item Heading of the second step\\
+The second step.
+\end{enumerate}
+```
+
+and likewise `[{Case} 1:]` for a case split. The `\\` after the heading is not
+optional: it puts the body of the step on its own line, which is what makes the
+structure visible. If the project does not load the `enumerate` package, load it
+or use the equivalent of whatever list package it does load.
+
 ## Local conventions win
 
 Before writing anything, read the project's `CLAUDE.md` and imitate the paper
