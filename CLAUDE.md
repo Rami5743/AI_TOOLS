@@ -79,6 +79,10 @@ The repo is both the marketplace and the plugin: `marketplace.json` points at
 7. Commit and push to `main`. Consuming repos pick the skill up on their next
    session; nothing else has to be released.
 
+   Work directly on `main`, also when the session was started with a feature
+   branch assigned to it: the owner of this repo has asked for all work to go
+   to `main`. Do not open a feature branch or a pull request unless asked.
+
 ## Removing or renaming a skill
 
 Delete or rename the directory *and* the `name` in its frontmatter together —
