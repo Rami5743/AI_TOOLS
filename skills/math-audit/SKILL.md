@@ -78,7 +78,9 @@ High-yield places to look, in roughly the order they pay off:
 
 ### Then try to refute your own finding
 
-For each candidate gap: attempt a repair using only what the paper already contains. Try the obvious fix, then the second obvious fix. If it goes through, discard the candidate — it was a missing routine justification, which is explicitly out of scope. If it does not, state precisely what would have to be true for the step to work and why the paper does not supply it. Report at most a short, honest note about how hard you tried.
+For each candidate gap, first search the literature for the missing step and for statements close to it (find-citation skill). If a published result gives the step and its hypotheses hold at that point, the candidate is not a gap: drop it. A missing reference is out of scope as a finding, but the source may be named on that statement's line in the coverage table. A citation is always the preferred repair — prefer it to a proof in every suggested fix.
+
+Then attempt a repair using only what the paper already contains. Try the obvious fix, then the second obvious fix. If it goes through, discard the candidate — it was a missing routine justification, which is explicitly out of scope. If it does not, state precisely what would have to be true for the step to work and why the paper does not supply it. Report at most a short, honest note about how hard you tried.
 
 ## Step 3 — Triage
 
@@ -111,7 +113,7 @@ Structure:
 \section{Coverage}         % every statement audited, and its verdict
 ```
 
-Each finding, in this order: **location** (`Lemma 3.2, main.tex:214`) → **what the paper claims** (quoted or paraphrased precisely) → **the problem** in one or two sentences → **the evidence** (counterexample worked out, or the failing step with what it would need) → **severity** (what breaks downstream) → **suggested fix** if there is an evident one, marked as a suggestion.
+Each finding, in this order: **location** (`Lemma 3.2, main.tex:214`) → **what the paper claims** (quoted or paraphrased precisely) → **the problem** in one or two sentences → **the evidence** (counterexample worked out, or the failing step with what it would need) → **severity** (what breaks downstream) → **suggested fix** if there is an evident one, marked as a suggestion — a citation (with the exact item, read in the source) when one exists, a proof only when none does.
 
 Coverage is a table: statement, verdict (`ok` / `false` / `gap` / `not checked`), and for `not checked` a one-line reason. Auditing being incomplete is fine and normal; hiding that it was incomplete is not.
 
