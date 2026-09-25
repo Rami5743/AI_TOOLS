@@ -10,7 +10,9 @@ description: >-
   stopping for approval, commit and push after each logical step, ask questions
   in passing rather than as a gate, and stop only if the global logic of the
   paper turns out to be broken. It also fixes the writing style: short, dry,
-  no intuition, no repetition, no undefined phrases. Not for checking proofs
+  no intuition, no repetition, no undefined phrases. Before proving anything it
+  searches the literature (find-citation skill) and prefers a citation to a
+  proof. Not for checking proofs
   that already exist — that is the math-audit skill — and not for layout, which
   is tex-displays.
 ---
@@ -38,6 +40,22 @@ the working tree. Each commit message says which statement was proved.
 **Compile before every commit.** A proof that does not compile is not a proof.
 Check that there are no new undefined references and no new undefined
 citations, not only that LaTeX exited.
+
+## Search the literature before proving
+
+**Before proving a statement, search for it and for statements close to it in
+the literature, and always prefer a citation to a proof.** Follow the
+find-citation skill. The order of preference:
+
+1. the statement is published — cite it, with its exact number, and verify its
+   hypotheses at the point of use;
+2. a close statement is published — cite it and give the deduction;
+3. nothing usable is found — write the proof, and list in the report what was
+   searched.
+
+This applies equally to a new lemma you introduce: search for it before proving
+it. If the source is behind a paywall, put it on the list of papers for the user
+to download (find-citation, Step 4), leave a marked placeholder, and keep going.
 
 ## What you may change, and what stops you
 
@@ -124,9 +142,13 @@ alternatives.
 1. Inventory every gap: `??`, `???`, empty `proof` environments, empty sections,
    "sketch". List them and settle the order — a statement used by another is
    proved first.
-2. Prove the statements that stand alone, in file order.
-3. Prove the statements that depend on them.
-4. Prove the main theorems last, since they are what the rest was for.
-5. At the end, re-read the whole file: every reference resolves, no gap is left
-   unlisted, nothing is proved twice, and the report of questions and of changes
+2. For each gap, search the literature (find-citation). Collect the papers that
+   are not openly available into one list for the user, and give it early, so
+   that the PDFs arrive while you work on the rest.
+3. Prove the statements that stand alone, in file order.
+4. Prove the statements that depend on them.
+5. Prove the main theorems last, since they are what the rest was for.
+6. At the end, re-read the whole file: every reference resolves, no gap is left
+   unlisted, nothing is proved twice, nothing is proved that could be cited, every
+   citation placeholder is either resolved or listed, and the report of questions and of changes
    you made is complete.

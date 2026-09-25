@@ -1,8 +1,8 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "ai-tools",
-  "version": "0.4.1",
-  "description": "Skills for working on mathematical papers in LaTeX — auditing proofs, repairing display formulas, marking notation for an index — and for writing about them in chat.",
+  "version": "0.5.0",
+  "description": "Skills for working on mathematical papers in LaTeX — auditing and filling proofs, finding citations in the literature, repairing display formulas, marking notation for an index — and for writing about them in chat.",
   "author": {
     "name": "Avraham Aizenbud"
   },
