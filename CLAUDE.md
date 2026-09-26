@@ -14,7 +14,14 @@ skills/
   <skill-name>/
     SKILL.md         # required: YAML frontmatter + body
     ...              # optional: references/, scripts/, assets/
+sources/             # the owner's library of references, used by find-citation
+  sources.bib        # every reference of the owner's projects, one entry each
+  pdf/               # PDFs of references, one copy each, named <key>_...
+  README.md          # how it was built, key aliases, catalog of pdf/
 ```
+
+The repository is private because `sources/pdf/` holds copyrighted books and
+papers. Never make it public while that folder exists.
 
 The repo is both the marketplace and the plugin: `marketplace.json` points at
 `"source": "./"`, so the plugin is the repository root and
@@ -94,4 +101,5 @@ they must stay equal. Bump the version, re-run the three validations.
 - `name` in the frontmatter == the directory name, always.
 - Never add a second plugin manifest. This repo is one plugin; new capability
   is a new skill under `skills/`, not a new plugin.
-- Do not commit anything that is not part of a skill or a manifest.
+- Do not commit anything that is not part of a skill, a manifest, or the
+  `sources/` library.
