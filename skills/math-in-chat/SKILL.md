@@ -48,16 +48,30 @@ reading, and what they copy for compiling, are different artifacts.
 
 The renderer only treats `\(...\)` as mathematics if it finds a command inside. This
 is a sensible heuristic on its part — plain parentheses around a word are ordinary
-prose, and it declines to typeset them. But it means:
+prose, and it declines to typeset them.
 
-- `\(t\)` arrives as the literal text `(t)`
-- `\[G_0\]` arrives as the literal text `[G_0]`
-- `\(\lambda\)` renders, because `\lambda` is a command
+**The test is mechanical: is there a backslash between the delimiters?** Not "does
+this look like mathematics" — subscripts, superscripts, operators and digits are all
+ordinary characters and none of them counts. So all of these arrive as literal text:
 
-So a bare Latin letter needs a wrapper. Write `\(\mathit{G}\)`, not `\(G\)`. Greek
-letters, operators, and anything else already spelled with a backslash need nothing
-extra. This applies to displayed formulas exactly as to inline ones — a display
-holding nothing but `G_0` fails just as an inline span would.
+- `\(t\)` → `(t)`
+- `\[G_0\]` → `[G_0]`
+- `\(ov_G\)` → `(ov_G)`
+- `\(x^2+1\)` → `(x^2+1)`
+
+and `\(\lambda\)` renders, because `\lambda` is a command.
+
+Two cases to watch, because they are the ones that slip through:
+
+- **A bare Latin letter.** Write `\(\mathit{G}\)`, not `\(G\)`.
+- **A multi-letter operator name from the paper** — `ov`, `val`, `lev`, `rank`, `supp`.
+  In the paper these are macros or `\operatorname`, but written out they are just
+  letters. Write `\(\operatorname{ov}_{\mathit{G}}\)`, not `\(ov_G\)`.
+
+Greek letters, `\mathcal`, `\mathbf`, `\leq`, `\to` and anything else already
+spelled with a backslash need nothing extra. This applies to displayed formulas
+exactly as to inline ones — a display holding nothing but `G_0` fails just as an
+inline span would.
 
 `\,` or `\!` before the letter also make it render, but each adds visible space.
 `\mathit{...}` is the clean form.
@@ -79,20 +93,49 @@ the pieces of an inline formula. A superscript lands on the wrong side of its ba
 though the accent sits on the base rather than the exponent. The formula renders; it
 just says something else.
 
-What survives, and what does not:
+**The operating rule is absolute: no inline math span inside right-to-left prose.**
+Not a short one, not a single letter, not "just this once". Everything mathematical in
+such a paragraph is either a display block, or written in words, or moved into an
+English paragraph.
 
-- **A single symbol inline is fine.** There is nothing to reorder. `\(\mathit{G}\)`
-  or `\(\lambda\)` sits correctly inside right-to-left prose.
-- **Anything with a subscript, superscript or accent must go on its own line**, as a
-  display. A display is a block, so the paragraph's direction does not reach inside it.
+The rule is stated absolutely on purpose. A permissive version of it — "a lone symbol
+is safe, since there is nothing to reorder" — is true as a fact about the renderer and
+useless as a rule to write by, because in practice it gets stretched one token at a
+time: a letter, then a letter with a subscript, then a short expression, and the
+reader gets a scrambled formula. Judging the boundary mid-sentence is exactly what
+fails. Do not do it.
+
+- **Everything mathematical goes in a display**, `\[...\]` with a blank line on each
+  side. A display is a block, so the paragraph's direction does not reach inside it.
 - **A paragraph that begins with Latin script is left-to-right** and carries inline
   formulas freely, even if a right-to-left word appears later in it. So an
-  English-language paragraph is a safe place for dense inline notation.
+  English-language paragraph is a safe place for dense inline notation, and a reply
+  that is mostly notation belongs in one.
 
 Note that what decides this is the direction of the **paragraph**, fixed by its first
 strong character — not the language of the individual sentence. An English sentence
 that follows a Hebrew label on the same line is inside a right-to-left paragraph and
 will be reordered.
+
+#### Start a right-to-left paragraph with a right-to-left word
+
+The same mechanism has a second effect, on layout rather than on order, and it is easy
+to trigger without noticing. Because the first strong character fixes the direction,
+a paragraph of Hebrew that opens with Latin script — a section number, a bolded
+English label, a symbol, a citation key —
+
+    **A.2 — ההוכחה.** בעקבות הניסוח החדש, הצעד השני התייתר...
+
+becomes a left-to-right paragraph: it is left-aligned, and its punctuation drifts to
+the wrong end. The reader sees a block of Hebrew shoved against the left margin. The
+bold markers, a list bullet and leading whitespace are all neutral and do not help —
+what counts is the first *letter or digit*.
+
+So open such a paragraph with a Hebrew word and put the label after it, or write the
+label in Hebrew:
+
+    **התת־פרק על ההוכחה.** בעקבות הניסוח החדש...
+    בתת־פרק A.2, ההוכחה התקצרה...
 
 #### "Its own line" means a display, not a line break
 
@@ -219,10 +262,12 @@ Before sending, scan for these, in rough order of how often they bite:
 
 - A `\(` or `\[` whose content has no backslash in it anywhere.
 - A `\(` glued to the preceding character.
-- A subscript, superscript or accent inside a right-to-left paragraph.
-- An inline `\(...\)` sitting alone on a line in a right-to-left paragraph, in the
-  belief that this makes it a display. It does not: it needs `\[...\]` and a blank
-  line on each side.
+- **Any `\(` at all in a right-to-left paragraph.** Search the reply for it: in Hebrew
+  or Arabic prose every occurrence is a mistake, whatever it contains and wherever it
+  sits on the line. Putting it alone on a line does not make it a display — that needs
+  `\[...\]` and a blank line on each side.
+- A multi-letter operator name written without a backslash: `ov`, `val`, `lev`.
+- A Hebrew paragraph whose first letter or digit is Latin — it will be left-aligned.
 - A `$` outside a code box.
 - A macro from the paper's own style file inside a math span — `\bfT`, `\cS`,
   `\Z` — which fails the whole span.
