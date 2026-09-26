@@ -248,6 +248,20 @@ Expand every project macro into plain LaTeX before sending: `\bfT` becomes
 are unsure what a macro expands to, look it up in the style file rather than
 guessing — a wrong guess is a silent failure, not an error.
 
+**How to spot one without thinking about it.** These macros have a shape: a
+backslash followed by one or two letters, the first of which says which alphabet —
+`\c` for calligraphic, `\b`/`\bf` for boldface, `\f` for fraktur, `\Z`, `\C`,
+`\R`, `\N`, `\F` for the blackboard letters. So `\cA`, `\cS`, `\cI`, `\cZ`,
+`\cH`, `\bfG`, `\bfT`, `\fg`, `\Z` are all project macros, while the commands
+that do render are words — `\alpha`, `\mathcal`, `\operatorname`, `\leq`,
+`\subset`. A one- or two-letter command that is not a standard LaTeX one is a
+project macro; expand it.
+
+This bites hardest when the symbol is a name copied out of the paper, such as a
+constant `$c_{\cA}$` or an operator `$\cS_\beta$`. The name is exactly what you
+want to quote, so it arrives from the source unchanged and unexpanded. Write
+`\(c_{\mathcal{A}}\)` and `\(\mathcal{S}_\beta\)`.
+
 The exception is a **code span**, which is literal text and needs no expansion:
 `\Cref{lem:stab}`. But a code span is not a rendered formula, so do not use one
 where the reader asked to see mathematics. When you need to show the difference
@@ -269,8 +283,10 @@ Before sending, scan for these, in rough order of how often they bite:
 - A multi-letter operator name written without a backslash: `ov`, `val`, `lev`.
 - A Hebrew paragraph whose first letter or digit is Latin — it will be left-aligned.
 - A `$` outside a code box.
-- A macro from the paper's own style file inside a math span — `\bfT`, `\cS`,
-  `\Z` — which fails the whole span.
+- A macro from the paper's own style file inside a math span — `\cA`, `\cS`,
+  `\bfT`, `\fg`, `\Z` — which fails the whole span. Search the reply for a
+  backslash followed by one or two letters; every hit that is not a standard
+  LaTeX command is one of these.
 - A formula shown in a code span where the reader wanted it rendered.
 - A math span sitting immediately against a code span — that breaks the parsing of
   everything after it, so the rest of the reply arrives as raw text. Keep command
