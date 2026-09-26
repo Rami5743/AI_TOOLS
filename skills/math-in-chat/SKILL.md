@@ -94,6 +94,42 @@ strong character — not the language of the individual sentence. An English sen
 that follows a Hebrew label on the same line is inside a right-to-left paragraph and
 will be reordered.
 
+#### "Its own line" means a display, not a line break
+
+This is the way the rule is misapplied in practice, and it is worth stating on its
+own because the mistake is invisible from the writing side. Breaking the line before
+a formula and writing it as an inline span —
+
+    ...ולכן מתקיים
+    \(\beta_1(x):=\lceil z_0^{-1}\rceil\,\beta_0'(Nx+c_3)\)
+    כנדרש.
+
+— does **not** take the formula out of the right-to-left paragraph. A single newline
+is not a paragraph break in markdown, and `\(...\)` is an inline span wherever it
+sits, so the bidirectional algorithm reorders it exactly as if it had stayed mid
+sentence. What the reader sees is the indices detached from their bases and drifting
+to the wrong side, or the whole span falling apart into one token per line.
+
+A formula leaves the paragraph only when it is a **block**, which takes all three of:
+
+- the `\[` and `\]` delimiters, not `\(` and `\)`;
+- a blank line before it;
+- a blank line after it.
+
+So the passage above must be written:
+
+    ...ולכן מתקיים
+
+    \[\beta_1(x):=\lceil z_0^{-1}\rceil\,\beta_0'(Nx+c_3)\]
+
+    כנדרש.
+
+The cost is that a right-to-left paragraph carrying several indexed symbols becomes a
+column of displays. When that happens, take one of the moves under *Writing around
+the constraints* below — in particular, switch the paragraph to English. A reply that
+is mostly notation belongs in an English paragraph, not in a Hebrew one cut into
+fragments by displays.
+
 ### 5. Keep an inline span short; display anything else
 
 Inline spans have a failure that resisted diagnosis: a long expression combining
@@ -184,6 +220,9 @@ Before sending, scan for these, in rough order of how often they bite:
 - A `\(` or `\[` whose content has no backslash in it anywhere.
 - A `\(` glued to the preceding character.
 - A subscript, superscript or accent inside a right-to-left paragraph.
+- An inline `\(...\)` sitting alone on a line in a right-to-left paragraph, in the
+  belief that this makes it a display. It does not: it needs `\[...\]` and a blank
+  line on each side.
 - A `$` outside a code box.
 - A macro from the paper's own style file inside a math span — `\bfT`, `\cS`,
   `\Z` — which fails the whole span.
