@@ -87,14 +87,15 @@ was wrong.
 | `ערכה` | valuation | `ולואציה` |
 | `רוויה` | saturated (subgroup) | `תת־חבורה שהמנה בה חסרת פיטול` |
 | `קורולר` | corollary | `מסקנה` |
+| `כארטה` | chart (of an atlas, of a rectification) | `מפה` |
 
 Two patterns run through the table. The first four are ordinary Hebrew words
 carrying an unrelated everyday meaning — `אופי` is a personality, `מדד` is an
 index or a measure — which is what makes them unrecoverable for the reader. Then
 come two cases where the right move was to admit the uncertainty rather than to
-pick the more scholarly-sounding option. The last is the opposite failure: a
-transliteration where the Hebrew term is completely standard, which reads as not
-knowing the word.
+pick the more scholarly-sounding option. The last two are the opposite failure:
+a transliteration where the Hebrew term is completely standard, which reads as
+not knowing the word.
 
 ## The statement environments have standard Hebrew names
 
