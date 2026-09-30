@@ -31,18 +31,29 @@ meant. They cost nothing when the renderer happens to be forgiving.
 
 ## The five rules
 
-### 1. Delimiters: parentheses and brackets, not dollars
+### 1. Delimiters: `$$` for a display, `\(` for inline
 
-Inline notation goes in `\(` and `\)`. A displayed formula goes on a line of its own,
-in `\[` and `\]`, with a blank line before and after.
+A displayed formula goes on a line of its own, between `$$` and `$$`, with a blank
+line before and after. Inline notation goes in `\(` and `\)`.
 
-Dollar signs arrive as raw text. This surprises people because `$...$` is the habit
-from LaTeX source, but the renderer here does not accept it.
+Nothing else works. In particular `\[ ... \]`, which this file recommended until
+2026-09-30 and which a reader's own stored preferences may still ask for, is **not**
+rendered: the whole block arrives as literal text, with a bare `[` and `]` where the
+delimiters were, because markdown consumes the backslash before the bracket as an
+escape. A single `$ ... $` for inline is not rendered either.
+
+This is the one rule here that is a property of the client rather than of markdown,
+so it is the one most likely to change again. It was established by sending one
+formula five ways and asking which arrived as mathematics. If a reader reports that
+displays have stopped working, run that test again — five one-line variants, each
+labelled — rather than guessing, and record the answer here.
 
 The exception is LaTeX **code you are handing the user to paste** into their own
 document. That is source, not rendered output, and should follow whatever their
-project uses — commonly `$` and `$$`. Keep the two straight: what you render for
-reading, and what they copy for compiling, are different artifacts.
+project uses. Keep the two straight: what you render for reading, and what they copy
+for compiling, are different artifacts. And do not reach for a code box as a
+fallback when rendering fails: a code box is for something the reader will paste
+somewhere, and a formula they are meant to read does not belong in one.
 
 ### 2. A math span must contain at least one backslash command
 
@@ -55,7 +66,7 @@ this look like mathematics" — subscripts, superscripts, operators and digits a
 ordinary characters and none of them counts. So all of these arrive as literal text:
 
 - `\(t\)` → `(t)`
-- `\[G_0\]` → `[G_0]`
+- `$$G_0$$` → `G_0`
 - `\(ov_G\)` → `(ov_G)`
 - `\(x^2+1\)` → `(x^2+1)`
 
@@ -105,7 +116,7 @@ time: a letter, then a letter with a subscript, then a short expression, and the
 reader gets a scrambled formula. Judging the boundary mid-sentence is exactly what
 fails. Do not do it.
 
-- **Everything mathematical goes in a display**, `\[...\]` with a blank line on each
+- **Everything mathematical goes in a display**, `$$...$$` with a blank line on each
   side. A display is a block, so the paragraph's direction does not reach inside it.
 - **A paragraph that begins with Latin script is left-to-right** and carries inline
   formulas freely, even if a right-to-left word appears later in it. So an
@@ -155,7 +166,7 @@ to the wrong side, or the whole span falling apart into one token per line.
 
 A formula leaves the paragraph only when it is a **block**, which takes all three of:
 
-- the `\[` and `\]` delimiters, not `\(` and `\)`;
+- the `$$` delimiters, not `\(` and `\)`;
 - a blank line before it;
 - a blank line after it.
 
@@ -163,7 +174,7 @@ So the passage above must be written:
 
     ...ולכן מתקיים
 
-    \[\beta_1(x):=\lceil z_0^{-1}\rceil\,\beta_0'(Nx+c_3)\]
+    $$\beta_1(x):=\lceil z_0^{-1}\rceil\,\beta_0'(Nx+c_3)$$
 
     כנדרש.
 
@@ -270,19 +281,43 @@ a `\Lambda` — show both as rendered displays, with the macros expanded, and sa
 in words which is which. Quoting the raw source back at the reader is what they
 were complaining about.
 
+## Markdown gets there first
+
+The reply is parsed as markdown before the math renderer sees it, so a character that
+means something to markdown is consumed first and never reaches the formula. Three of
+these have been seen in practice, and each destroys the block silently.
+
+- **A vertical bar.** `|x|`, `\|v\|`, `|dx|` — a line carrying bars is a candidate
+  table row, and the bars vanish along with the block. Write `\lvert x\rvert` and
+  `\lVert v\rVert`.
+- **An underscore straight after a closing brace or parenthesis.** In
+  `B^{\mathbf{X}_1,k}_{m}` the `_` after `}` can open markdown emphasis and the next
+  one closes it; both are deleted and the formula collapses to `B^{\mathbf{X}1,k}{m}`.
+  An underscore *inside a word* — `B_m`, `X_1`, `m_1`, `s_X` — is intraword and is
+  safe. So put the subscript on the letter itself and write it before the
+  superscript, the way the paper does: `B_{m}^{\mathbf{X},k}`, not
+  `B^{\mathbf{X},k}_{m}`.
+- **A backslash before punctuation.** `\[` and `\]` are markdown escapes producing
+  the bare bracket, which is why rule 1 uses `$$`.
+
+A block that fails for one of these looks exactly like a block that failed for any
+other reason — literal text. Diagnose by which characters are *missing* from what the
+reader quotes back, not by rereading the LaTeX, which is usually correct.
+
 ## Checking your own reply
 
 Before sending, scan for these, in rough order of how often they bite:
 
-- A `\(` or `\[` whose content has no backslash in it anywhere.
+- A `\(` or `$$` whose content has no backslash in it anywhere.
 - A `\(` glued to the preceding character.
 - **Any `\(` at all in a right-to-left paragraph.** Search the reply for it: in Hebrew
   or Arabic prose every occurrence is a mistake, whatever it contains and wherever it
   sits on the line. Putting it alone on a line does not make it a display — that needs
-  `\[...\]` and a blank line on each side.
+  `$$...$$` and a blank line on each side.
 - A multi-letter operator name written without a backslash: `ov`, `val`, `lev`.
 - A Hebrew paragraph whose first letter or digit is Latin — it will be left-aligned.
-- A `$` outside a code box.
+- A `\[` anywhere: it does not render. Displays take `$$`.
+- A vertical bar inside a formula, or an underscore straight after `}` or `)`.
 - A macro from the paper's own style file inside a math span — `\cA`, `\cS`,
   `\bfT`, `\fg`, `\Z` — which fails the whole span. Search the reply for a
   backslash followed by one or two letters; every hit that is not a standard
