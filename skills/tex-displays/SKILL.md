@@ -48,6 +48,8 @@ Which environment to use depends on whether the display carries a label, because
 | labeled (`\label{eq:...}`) | `equation` + `split` — one number, label kept on the `equation` |
 | unlabeled (`\[...\]`, `equation*`, or a numbered `equation` nobody references) | `align*` |
 
+Both columns are display environments. The choice is *among* them — `$$`, `\[...\]`, `equation`, `equation*`, `align`, `align*`, `split`, `gather`. Inline math is not in the table and never enters it: see **Display stays display** below.
+
 ```latex
 % labeled: number and label preserved
 \begin{equation}\label{eq:main}
@@ -113,7 +115,7 @@ When the justification is a display that currently has no number, give it one: t
 1. `python scripts/measure_displays.py --root . --main main.tex` — no overflowing rows left, and none newly created.
 2. `latexmk -pdf -interaction=nonstopmode <main>.tex` — builds, no new errors, no new `undefined reference` or `multiply defined` warnings.
 3. `grep newlabel main.aux` and diff against `/tmp/before.aux`. Every pre-existing label must still map to the same number; a changed number means a cross-reference elsewhere in the paper now points at the wrong thing.
-4. **The math must be untouched.** You are only allowed to insert line breaks, `&`, `\\`, `\overset{...}`, `\label`, `\notag`, `\intertext`, and to change environments. If you find yourself rewriting a summand or "simplifying" while you're in there, stop — that is a different task and the user is not expecting it in this diff.
+4. **The math must be untouched.** You are only allowed to insert line breaks, `&`, `\\`, `\overset{...}`, `\label`, `\notag`, `\intertext`, and to swap one display environment for another. If you find yourself rewriting a summand or "simplifying" while you're in there, stop — that is a different task and the user is not expecting it in this diff.
 5. Read `git diff` yourself before handing it over. It's the same thing the user is about to read.
 
 ## Step 6 — Report
@@ -143,8 +145,16 @@ Write `display-formula-report.md` at the repo root and summarize it briefly in t
 - main.tex:90 — two displays separated by a case distinction; merging would hide it.
 ```
 
+## Display stays display
+
+Whether a formula is displayed or inline is the author's call, and it is not yours to revisit. **Never convert a display to inline math, and never convert inline math to a display** — not to fix an overflow, not while re-breaking or merging, not because the result looks tidier.
+
+In particular, a display in the middle of a sentence is **normal mathematical typography, not a defect**. "We find a cover such that the maps $$\gamma_i : \bfV_i \to \bfU_i$$ obtained by restricting $\gamma$ satisfy ..." is how papers are written; the sentence reads straight across the display. Do not flag it, do not report it, and above all do not "repair" it — an author who writes `$$...$$` mid-sentence meant to. The same goes the other way: a long inline formula is not yours to display, however close to the margin it runs.
+
+A `$`-to-`$$` change in the user's own recent diff is not evidence of a slip either. Assume it was deliberate.
+
 ## Scope
 
-Display math only. Inline math, prose, notation choices, and unrelated LaTeX problems are out of scope even when you notice them — mention them at the end of the report if they're serious, but keep them out of the diff.
+Display math only. Inline math, prose, notation choices — the display/inline decision among them — and unrelated LaTeX problems are out of scope even when you notice them — mention them at the end of the report if they're serious, but keep them out of the diff.
 
 For a long paper, work section by section and keep the report cumulative, so an interrupted run still leaves the user something usable.
