@@ -20,6 +20,7 @@ rule travels with the file.
 | `math-in-chat` | How to write mathematical notation in a chat reply so that it actually renders — including inside right-to-left text. |
 | `mixed-language-chat` | How to write a chat reply that mixes Hebrew with Latin-script file names, commands and terms, so that the direction and alignment come out right. |
 | `hebrew-terminology` | What to call a technical concept in a Hebrew reply: use the accepted term only when certain of it, otherwise transliterate or describe — never invent a translation. |
+| `no-process-talk` | Keeps the making of a thing out of the thing: no sentence in reader-facing text that answers a question only the makers asked. |
 
 ## Using it from another repository
 
