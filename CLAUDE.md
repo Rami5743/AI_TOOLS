@@ -1,8 +1,9 @@
 # AI_TOOLS
 
 This repository is a **Claude Code marketplace** whose entire content is a
-single **plugin** made of **skills**. There is no application code here — a
-change to this repo is almost always adding, editing or removing a skill.
+single **plugin** made of **skills**, plus one small hooks module. There is no
+application code here — a change to this repo is almost always adding, editing
+or removing a skill.
 
 ## Layout
 
@@ -10,6 +11,10 @@ change to this repo is almost always adding, editing or removing a skill.
 .claude-plugin/
   marketplace.json   # marketplace manifest: lists the one plugin, source "./"
   plugin.json        # plugin manifest: name, version, "skills": ["./skills"]
+hooks/
+  hooks.json         # names the one hooks module
+  register.ts        # function hooks: the owner's always-on style rules
+  register.test.ts   # run by `claude plugin test .`
 skills/
   <skill-name>/
     SKILL.md         # required: YAML frontmatter + body
@@ -24,8 +29,9 @@ The repository is private because `sources/pdf/` holds copyrighted books and
 papers. Never make it public while that folder exists.
 
 The repo is both the marketplace and the plugin: `marketplace.json` points at
-`"source": "./"`, so the plugin is the repository root and
-`plugin.json` picks up every directory under `skills/`.
+`"source": "./"`, so the plugin is the repository root, `plugin.json` picks up
+every directory under `skills/`, and `hooks/hooks.json` is found by its path
+alone — no manifest field names it.
 
 ## Adding a new skill
 
@@ -61,17 +67,24 @@ The repo is both the marketplace and the plugin: `marketplace.json` points at
 5. Validate — all three of these must pass:
 
    ```bash
-   claude plugin validate . --strict                   # marketplace manifest
+   claude plugin validate .                            # marketplace manifest
    claude plugin validate skills --strict              # every SKILL.md
    claude plugin validate .claude-plugin/plugin.json   # plugin manifest
    ```
 
-   The third one is deliberately not `--strict`. Validating the plugin manifest
-   also inspects the plugin root, and it warns that this repo's `CLAUDE.md` "is
-   not loaded as project context" — true for a repo that *consumes* the plugin,
-   but this `CLAUDE.md` is for whoever works *in this* repo, so the warning is
-   expected. `--strict` turns it into a failure. That one warning is the only
-   output any of the three may produce.
+   The first and the third are deliberately not `--strict`. Both of them reach
+   the plugin root, and both warn that this repo's `CLAUDE.md` "is not loaded as
+   project context" — true for a repo that *consumes* the plugin, but this
+   `CLAUDE.md` is for whoever works *in this* repo, so the warning is expected.
+   `--strict` turns it into a failure. That one warning is the only output any
+   of the three may produce. The first and the third also read
+   `hooks/hooks.json` and report which events the module hooks.
+
+   When the change touched `hooks/`, also run the tests:
+
+   ```bash
+   claude plugin test .
+   ```
 
 6. Check the inventory and the token cost the new skill adds to every session:
 
@@ -90,6 +103,28 @@ The repo is both the marketplace and the plugin: `marketplace.json` points at
    branch assigned to it: the owner of this repo has asked for all work to go
    to `main`. Do not open a feature branch or a pull request unless asked.
 
+## The hooks module
+
+`hooks/register.ts` carries the rules that apply to **every sentence of every
+text** — today, how rarely a semicolon may appear in prose. Such a rule has no
+moment at which it could fire, so a skill is the wrong shape for it: a skill's
+body is loaded only once it is invoked, and by then the sentence is written.
+The module appends the rules to the system prompt as one section, on the
+`prompt.compose` event, once per request.
+
+A rule belongs here only if **all** of these hold:
+
+- it applies to every kind of text, not to a genre (a paper, a commit message)
+  and not only after the user complains
+- it is short. The section is paid for in every request of every session of
+  everyone who installs the plugin
+- it cannot be stated as a trigger. Anything with a trigger is a skill
+
+Everything else is a skill under `skills/`. When in doubt, write the skill.
+
+Edit the section text in `hooks/register.ts`, keep `hooks/register.test.ts`
+passing, and bump the version as for a skill.
+
 ## Removing or renaming a skill
 
 Delete or rename the directory *and* the `name` in its frontmatter together —
@@ -101,5 +136,7 @@ they must stay equal. Bump the version, re-run the three validations.
 - `name` in the frontmatter == the directory name, always.
 - Never add a second plugin manifest. This repo is one plugin; new capability
   is a new skill under `skills/`, not a new plugin.
-- Do not commit anything that is not part of a skill, a manifest, or the
-  `sources/` library.
+- Do not commit anything that is not part of a skill, the hooks module, a
+  manifest, or the `sources/` library.
+- One hooks module, named by `hooks/hooks.json`. New always-on behaviour is a
+  hook added inside `register.ts`, not a second module.
