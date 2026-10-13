@@ -7,9 +7,10 @@ description: >-
   asks to fill in the missing proofs, to write the proofs of the lemmas, to
   complete a section, to "finish the skeleton", or to prove statements that are
   already formulated. The skill fixes the working style: keep going without
-  stopping for approval, commit and push after each logical step, ask questions
-  in passing rather than as a gate, and stop only if the global logic of the
-  paper turns out to be broken. It also fixes the writing style: short, dry,
+  stopping for approval, commit and push after each proof, skip a statement it
+  cannot prove, repair a statement that needs a light reformulation, ask
+  questions in passing rather than as a gate, and stop only if the structure of
+  the paper collapses. It also fixes the writing style: short, dry,
   no intuition, no repetition, no undefined phrases. Before proving anything it
   searches the literature (find-citation skill) and prefers a citation to a
   proof. Not for checking proofs
@@ -34,9 +35,15 @@ answer, in a report file, or as a `\RamiQ`-style comment next to the place it
 concerns if the project has such a macro — then carry on with the most
 reasonable reading. A question is never a reason to stop.
 
-**Commit and push after every logical step.** One statement proved is a step.
-A run of three one-line lemmas is a step. Never accumulate a whole section in
-the working tree. Each commit message says which statement was proved.
+**Commit and push after every proof.** Not at the end of a section and not at
+the end of the pass: one statement proved, one commit, one push. A run of
+one-line lemmas proved together may share a commit. Each commit message says
+which statement was proved.
+
+**A statement you cannot prove is skipped, not laboured over.** Leave its gap
+exactly as it was, record it in the list of what was not done, and move to the
+next one. Do not substitute a weaker statement, do not write a proof with a hole
+in it, and do not stop the pass.
 
 **Compile before every commit.** A proof that does not compile is not a proof.
 Check that there are no new undefined references and no new undefined
@@ -60,18 +67,19 @@ to download (find-citation, Step 4), leave a marked placeholder, and keep going.
 
 ## What you may change, and what stops you
 
-**Small reformulations are yours to make.** If a statement needs a hypothesis
-it does not have, an index shifted, a constant renamed, a quantifier reordered —
-make the change, provided it either does not affect anything else or affects it
-in a way you can repair in the same pass. Say what you changed.
+**A statement that needs a light reformulation is yours to repair.** A missing
+hypothesis, an index shifted, a constant renamed, a quantifier reordered — make
+the change, provided it either does not affect anything else or affects it in a
+way you can repair in the same pass. Say what you changed.
 
 **A new lemma is yours to introduce.** If the proof needs an intermediate
 statement that the paper does not contain, formulate it, place it before its
 first use, and prove it. This is expected, not a last resort.
 
-**Stop if the global logic is broken.** If it turns out that a main theorem does
-not follow from the statements as arranged, that two statements are
-incompatible, or that the repair would restructure the paper — stop and report.
+**Stop only if the structure collapses.** One statement you cannot prove is not
+that — skip it. Stop when a main theorem does not follow from the statements as
+arranged, when two statements are incompatible, or when the repair would
+restructure the paper, and report.
 Do not patch around a structural problem, and do not quietly weaken a main
 theorem to make a proof go through.
 
