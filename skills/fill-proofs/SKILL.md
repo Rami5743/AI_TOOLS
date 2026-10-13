@@ -14,7 +14,8 @@ description: >-
   searches the literature (find-citation skill) and prefers a citation to a
   proof. Not for checking proofs
   that already exist — that is the math-audit skill — and not for layout, which
-  is tex-displays.
+  is tex-displays. Caps a proof at one page and hands the internal structure to
+  proof-by-cases or, as a last resort, proof-by-steps.
 ---
 
 > **Precedence.** This file, from the `Rami5743/AI_TOOLS` repository, is the
@@ -105,23 +106,51 @@ than guessing.
 **Equality means equality.** No "equal up to a constant" unless the constant is
 written. If a coarser relation is needed, it is defined first.
 
-**Steps and cases go in an `enumerate`, and each heading ends with a line
-break.** When a proof is broken into steps or into cases, do not write them as
-loose paragraphs — use
+**Rigorous in the statements, economical in the justifications.** Formulate
+every statement exactly. Do not prove what is trivial or standard — state it and
+move on. The economy is never in the formulation.
 
-```latex
-\begin{enumerate}[{Step} 1.]
-\item Heading of the first step\\
-The first step.
-\item Heading of the second step\\
-The second step.
-\end{enumerate}
-```
+**Quantify every new variable, and never out of order.** A variable introduced
+inside a proof is quantified where it appears; a variable already quantified in
+the statement is used bare. Under *there exists $c$ such that for every $x$ ...*
+nothing may be said about all $x$ before $c$ has been fixed.
 
-and likewise `[{Case} 1:]` for a case split. The `\\` after the heading is not
-optional: it puts the body of the step on its own line, which is what makes the
-structure visible. If the project does not load the `enumerate` package, load it
-or use the equivalent of whatever list package it does load.
+## How long a proof may be
+
+**One page is the ceiling and half a page is the target.** A proof that runs
+longer is carrying a statement that wants to be separate: find it, formulate it
+so that it stands on its own, and put it before the proof as a lemma, **outside
+the `proof` environment**, with its own proof. Repeat until each piece fits.
+
+When the proof still needs internal structure after that, it has one of two
+shapes, in this order of preference:
+
+1. **cases**, when most of the auxiliary statements are special cases of the
+   statement being proved — the `proof-by-cases` skill;
+2. **steps**, as a last resort — the `proof-by-steps` skill.
+
+Load the corresponding skill before writing the split; both fix a format that
+has to be followed exactly.
+
+## The reference papers
+
+The style and the level of detail are those of the owner's own papers. When
+anything is in doubt — how much is justified, how a case split is laid out, when
+a statement is extracted as a lemma, how dry the prose is — open one of these
+and imitate it:
+
+| arXiv | |
+|---|---|
+| 2602.16389 | On Harish-Chandra's integrability theorem in positive characteristic |
+| 2606.14279 | A proof of Harish-Chandra's integrability theorem for cuspidal representations of $\mathrm{GL}_n(\mathbb F_\ell((t)))$ |
+| 2205.14695 | Irreducibility of wave-front sets for depth zero cuspidal representations |
+| 2304.02287 | Quotients of Nash manifolds by equivalence relations |
+| 2202.12217 | Bounds on multiplicities of symmetric pairs of finite groups |
+
+The sources are on arXiv (`https://arxiv.org/e-print/<id>`), which is the useful
+form: read the `.tex`, not the PDF. Ignore in them anything editorial rather
+than mathematical — the colouring macros that track who wrote what, the
+`\begin{comment}` blocks, the commented-out alternatives.
 
 ## Local conventions win
 
