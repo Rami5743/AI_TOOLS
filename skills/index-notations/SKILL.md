@@ -6,7 +6,9 @@ description: >-
   outside one), so that the index covers exactly the notations and concepts the
   paper defines. Use when asked to go over the notations of a paper, to wrap
   notations in \mdef/\tdef, to build or complete an index of notation, or to
-  check that the marking is complete and correct.
+  check that the marking is complete and correct. The sweep ends by invoking the
+  link-notations skill, which turns every occurrence of what was marked into a
+  link to its definition.
 ---
 
 > **Precedence.** This file, from the `Rami5743/AI_TOOLS` repository, is the
@@ -33,11 +35,18 @@ the marking commands and read their definitions. The usual pair is
 each of which colours its argument and writes one `\index` entry — `\mdef`
 wrapping the entry in `$...$`, `\tdef` not.
 
-**Use the plain one-argument form.** The optional argument overrides the index
-entry and is almost never needed; reach for it only when the marked text cannot
-serve as the entry at all — typically when one definition introduces a family of
-symbols under a shared name (`\mdef[^0G,\, ^0H,\, ^0T]{^0H}`). If you find
-yourself wanting it often, you are marking the wrong spans.
+**Use the plain one-argument form** for the index entry. The optional argument
+that overrides it is almost never needed; reach for it only when the marked text
+cannot serve as the entry at all — typically when one definition introduces a
+family of symbols under a shared name (`\mdef[^0G,\, ^0H,\, ^0T]{^0H}`). If you
+find yourself wanting it often, you are marking the wrong spans.
+
+A paper that also links its notations gives the macros a further optional
+argument, the **name** of the notation, before the index entry:
+`\mdef[<name>][<index entry>]{<text>}`. There the name is given at every mark,
+and the index-entry override moves to the second slot. See the link-notations
+skill, which is what reads those names; the signature of the macros in the style
+file tells you which of the two forms this paper uses.
 
 Note which of the two goes inside math. Putting `\tdef` in math mode, or `\mdef`
 in text, breaks the entry (and often the compilation).
@@ -147,7 +156,18 @@ and a `main.idx` whose new entries are exactly the ones you added. Read the
 sorted `.idx` — a garbled entry (a stray `\tdef` inside math, a missing optional
 argument) shows up there immediately.
 
-## 7. Report
+## 7. Link the occurrences
+
+Marking the definitions is half the job: the reader who meets the notation on
+page 14 still has no way back to it. **Invoke the `link-notations` skill** and
+carry out its sweep, which extends the marking macros to declare a link target
+and a macro per notation and then makes every occurrence call it.
+
+Do this after the marking is complete and compiles, never interleaved with it:
+the sweep takes the list of marked definitions as its input, and a mark added
+halfway through leaves its occurrences unlinked.
+
+## 8. Report
 
 List the judgement calls, not the mechanical wraps: what you marked in free text
 rather than in a notation environment, which named objects you treated as

@@ -1,13 +1,21 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "ai-tools",
-  "version": "0.11.1",
-  "description": "Skills for working on mathematical papers in LaTeX — auditing a draft's strategy, auditing and filling proofs, finding citations in the literature, repairing display formulas, marking notation for an index — and for writing about them in chat.",
+  "version": "0.12.0",
+  "description": "Skills for working on mathematical papers in LaTeX — auditing a draft's strategy, auditing and filling proofs, finding citations in the literature, repairing display formulas, marking notation for an index and linking it to its definition — and for writing about them in chat.",
   "author": {
     "name": "Avraham Aizenbud"
   },
   "homepage": "https://github.com/Rami5743/AI_TOOLS",
   "repository": "https://github.com/Rami5743/AI_TOOLS",
-  "keywords": ["latex", "mathematics", "papers", "proofs", "notation"],
-  "skills": ["./skills"]
+  "keywords": [
+    "latex",
+    "mathematics",
+    "papers",
+    "proofs",
+    "notation"
+  ],
+  "skills": [
+    "./skills"
+  ]
 }
