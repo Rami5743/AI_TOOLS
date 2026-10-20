@@ -27,7 +27,7 @@ stage, the stage's skill wins.
 | # | Stage | Skill | Touches the paper |
 |---|---|---|---|
 | 1 | Correctness | `math-audit` | no — adds `math-audit.tex` only |
-| 2 | Spelling | `fix-spelling` | words only |
+| 2 | Proofreading | `fix-spelling` | words only, where certain — adds `fix-spelling.tex` |
 | 3 | Index of notation | `index-notations`, which ends by invoking `link-notations` | marks and links |
 | 4 | Display formulas | `tex-displays` | layout of displays |
 | 5 | Reference placeholders | `fill-references` | the `??` that stand for references |
@@ -61,10 +61,12 @@ say in the report which stages did not run.
 
 - **The mathematics does not change.** No proof is written, no statement is
   strengthened or weakened, and **no finding of stage 1 is fixed here**. The
-  audit reports, the author decides. Writing proofs is `fill-proofs`, and it is
-  not part of this pass.
-- **Prose does not change beyond a misspelled word.** Stage 2 is spelling, not
-  copy-editing.
+  audit reports, the author decides. The same goes for what stage 2 notices
+  about the mathematics while reading: it is recorded, not repaired. Writing
+  proofs is `fill-proofs`, and it is not part of this pass.
+- **Prose does not change beyond a correction that is certain.** Stage 2 fixes
+  spelling, typos and grammar where there is one correction and names the rest
+  in its own report. It is not a copy-edit, and it does not touch style.
 - Work on the branch the session is on, and do not open a pull request unless
   asked.
 
@@ -86,5 +88,6 @@ where the pass stopped, so an interrupted run is picked up rather than repeated.
 ## The final report
 
 One line per stage: done, nothing to do, skipped and why, or reverted and why.
-Then the two things the user has to act on — the questions collected along the
-way, and the pointer to `math-audit.tex`, whose findings are still open.
+Then the things the user has to act on — the questions collected along the way,
+and the two reports whose contents are still open, `math-audit.tex` and
+`fix-spelling.tex`.

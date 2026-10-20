@@ -1,8 +1,8 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "ai-tools",
-  "version": "0.14.0",
-  "description": "Skills for working on mathematical papers in LaTeX — auditing a draft's strategy, auditing and filling proofs, finding citations in the literature, repairing display formulas, writing the roadmap of its sections, marking notation for an index and linking it to its definition, fixing spelling, resolving the `??` reference placeholders, and running the whole finishing pass — and for writing about them in chat.",
+  "version": "0.15.0",
+  "description": "Skills for working on mathematical papers in LaTeX — auditing a draft's strategy, auditing and filling proofs, finding citations in the literature, repairing display formulas, writing the roadmap of its sections, marking notation for an index and linking it to its definition, proofreading, resolving the `??` reference placeholders, and running the whole finishing pass — and for writing about them in chat.",
   "author": {
     "name": "Avraham Aizenbud"
   },
