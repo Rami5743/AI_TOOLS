@@ -1,6 +1,6 @@
 ---
 name: math-audit
-description: Mathematical audit of a paper that never edits the paper itself — hunt for statements that are actually false and for proof steps that actually do not follow, then deliver a report as a compiled LaTeX file (.tex plus .pdf) added to the paper's repository. Typos, notation slips, and missing justifications for correct routine steps are deliberately out of scope. Use this whenever the user points at a paper, preprint, draft, or .tex repo and asks to check the mathematics — "go over the paper and find mistakes", "is this proof correct", "look for gaps in my arguments", "referee this before I submit", "did I get the constants right", "check my proofs for holes" — and also when the user asks for a correctness report on a single lemma or section. Prefer this skill over reading the paper ad hoc whenever mathematical validity, not exposition, is what is being questioned.
+description: Mathematical audit of a paper that never edits the paper itself — hunt for statements that are actually false and for proof steps that actually do not follow, then deliver a report as a LaTeX file (.tex) added to the paper's repository. Typos, notation slips, and missing justifications for correct routine steps are deliberately out of scope. Use this whenever the user points at a paper, preprint, draft, or .tex repo and asks to check the mathematics — "go over the paper and find mistakes", "is this proof correct", "look for gaps in my arguments", "referee this before I submit", "did I get the constants right", "check my proofs for holes" — and also when the user asks for a correctness report on a single lemma or section. Prefer this skill over reading the paper ad hoc whenever mathematical validity, not exposition, is what is being questioned.
 ---
 
 > **Precedence.** This file, from the `Rami5743/AI_TOOLS` repository, is the
@@ -11,16 +11,17 @@ description: Mathematical audit of a paper that never edits the paper itself —
 
 Find the errors that matter: **statements that are false** and **proof steps that do not follow**. Everything else — typos, a missing hypothesis in a display that is stated correctly two lines up, an unjustified step that any reader fills in — is noise, and reporting it buries the real findings.
 
-Two rules frame the whole job:
+Three rules frame the whole job:
 
 - **Never touch the paper.** No file that belongs to the paper is edited or deleted, and the paper's own build is not run. The audit only *adds* the report; everything else in the repo is left exactly as it was.
+- **Audit from zero.** What is audited is the paper as it will be printed, and nothing else. Do not read, and do not let yourself be steered by, an earlier audit or review in the repository, a `notes/`, `reports/` or `AI_Reports/` file, a commit message, or the user's own account of where the weak point is. Inside the source, the paper is the text up to `\end{document}` with `%`-comments and `comment` environments removed: a `%` note next to a step, a commented-out hypothesis, a half-written section parked after the end, a `\RamiQ`-style query, none of them is part of the paper. A step is a gap when the printed text does not supply it, whatever a comment beside it says, and a statement that another document already flags is re-derived here or not reported. The one thing read from outside is the literature the paper cites.
 - **Every finding must survive an attempt to refute it.** The failure mode of this task is a long list of confident false alarms. Before a candidate goes in the report, try honestly to fix it; if it fixes in two lines, it was never a finding.
 
-Deliverables: `math-audit.tex` and `math-audit.pdf`, both in English, **committed to the paper's repository** and also handed to the user as two files.
+Deliverable: `math-audit.tex`, in English, **committed to the paper's repository**. That is the default and it holds unless the user asks for something else. The report is LaTeX only. A `.pdf` is built in the scratch directory, because a report that does not compile is not a report, but it stays there: it is neither committed nor handed over.
 
 ## Step 0 — Set up
 
-Work in a scratch directory, and put only the two finished files in the repo. The scratch directory keeps `notes.md`, the inventory, and the whole LaTeX build (`.aux`, `.log`, `.fls`, …) out of the repository:
+Work in a scratch directory, and put only the finished `.tex` in the repo. The scratch directory keeps `notes.md`, the inventory, and the whole LaTeX build (`.aux`, `.log`, `.fls`, …) out of the repository:
 
 ```bash
 mkdir -p /tmp/math-audit && cd /tmp/math-audit
@@ -28,7 +29,7 @@ mkdir -p /tmp/math-audit && cd /tmp/math-audit
 
 Keep working notes (`notes.md`) there as the audit proceeds, so an interrupted run still leaves something usable.
 
-The report itself belongs in the repo. Default: `math-audit.tex` and `math-audit.pdf` at the repository root, next to the paper's main `.tex`. If the repo has an obvious place for such material (a `notes/`, `reports/` or `reviews/` directory), use that instead; if the user named a path or a branch, that wins. Work on whatever branch the session is already on unless the user says otherwise, and never open a pull request unless asked.
+The report itself belongs in the repo. Default: `math-audit.tex` at the repository root, next to the paper's main `.tex`. If the repo has an obvious place for such material (a `notes/`, `reports/` or `reviews/` directory), use that instead; if the user named a path or a branch, that wins. Work on whatever branch the session is already on unless the user says otherwise, and never open a pull request unless asked.
 
 Locate the source: `grep -rl '\\documentclass' --include='*.tex' <repo>`. If there is more than one candidate, ask which is the paper. If the input is a PDF instead of a repo, read the PDF and work the same way, quoting page numbers instead of line numbers.
 
@@ -38,7 +39,7 @@ Locate the source: `grep -rl '\\documentclass' --include='*.tex' <repo>`. If the
 python scripts/inventory.py --root <repo> --main <main.tex> --json /tmp/math-audit/inventory.json
 ```
 
-Each theorem-like environment comes back with its kind, label, file, line range, the labels it cites, and the proof attached to it. Two things to do with this before reading any mathematics:
+Each theorem-like environment comes back with its kind, label, file, line range, the labels it cites, and the proof attached to it. Drop from it anything that is commented out or sits after `\end{document}`, which the parser does not know to exclude and which is not part of the paper. Two things to do with the rest before reading any mathematics:
 
 - **A checklist.** Every statement gets visited, and the report says so. Coverage is what makes a clean bill of health mean anything.
 - **A dependency check.** Follow the `cites` edges. A cycle — Lemma A's proof cites B, B's proof cites A, with no induction or ordering to break it — is a genuine error, and it is invisible when reading linearly. So is a proof citing a statement proved later using it.
@@ -119,14 +120,16 @@ Coverage is a table: statement, verdict (`ok` / `false` / `gap` / `not checked`)
 
 If nothing is found, say so plainly in one paragraph and still give the coverage table. A short report backed by real coverage is a good outcome, and padding it with the noise categories above destroys its value.
 
-## Step 5 — Compile and deliver
+## Step 5 — Compile, then deliver the source
 
-Build in the scratch directory, so that the intermediate files never reach the repo:
+Build in the scratch directory, so that neither the PDF nor the intermediate files ever reach the repo:
 
 ```bash
 cd /tmp/math-audit && latexmk -pdf -interaction=nonstopmode math-audit.tex
 ```
 
-Fix errors until it builds cleanly — no LaTeX error, no unresolved reference, no overfull box — and check that the PDF exists and has the expected pages. Then copy `math-audit.tex` and `math-audit.pdf` into the repo, commit them in a single commit whose message names the findings in one line each, and push. Hand both files to the user as well, with a summary in chat that names the findings in one line each.
+Fix errors until it builds cleanly — no LaTeX error, no unresolved reference, no overfull box — and read the PDF to check that it has the expected pages and that every finding is legible. The build exists for that check only.
 
-Confirm before finishing: `git status --porcelain` in the repo shows the two report files and **nothing else** — no edit to the paper, and no `.aux`, `.log`, `.out`, `.fls`, `.fdb_latexmk` or backup file. If the repo has a `.gitignore`, check that it does not silently swallow `math-audit.pdf`; if it does, say so rather than committing only the `.tex`.
+Then copy `math-audit.tex` alone into the repo, commit it in a single commit whose message names the findings in one line each, and push. Hand the user that file, with a summary in chat that names the findings in one line each, and say that it compiles.
+
+Confirm before finishing: `git status --porcelain` in the repo shows `math-audit.tex` and **nothing else** — no `math-audit.pdf`, no edit to the paper, and no `.aux`, `.log`, `.out`, `.fls`, `.fdb_latexmk` or backup file. If the repo has a `.gitignore`, check that it does not silently swallow `math-audit.tex`.
