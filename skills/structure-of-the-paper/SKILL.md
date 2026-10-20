@@ -112,6 +112,32 @@ The rules behind that:
   that a section is of interest only in the Archimedean case, or that an
   appendix only reproduces material from a cited paper.
 
+## 4a. How much detail
+
+The examples above are not only the format, they are the measure. Both come from
+the user's own papers, and both sit at the same level of detail.
+
+- **A paragraph is one to four sentences**, three to five lines of source. The
+  whole subsection is well under a page: six sections came to about thirty lines
+  in one paper, ten sections and two appendices to about ninety in a much longer
+  one.
+- **A paragraph's length follows the weight of its section, not its number of
+  lemmas.** A section that proves one named theorem gets one sentence —
+  "In \Cref{sec:pf.C} we prove \Cref{thm:C}" is a complete paragraph. The
+  section carrying the main proof gets the longest one.
+- **Name three or four statements per paragraph at most**, and name the ones a
+  reader would come looking for: the main theorems, the named results the
+  section's conclusion rests on, and the inputs quoted from elsewhere. Never
+  every lemma of the section.
+- **A preliminaries paragraph lists what it fixes and what it imports**, each
+  with its `\Cref`, and stops at about four items.
+- **Subsection detail goes only to a section with several subsections that
+  carries a substantial part of the paper**, and then one clause per subsection,
+  not one per lemma.
+
+Being too detailed is the likelier failure. A paragraph that reproduces the
+section's table of contents has stopped being a roadmap.
+
 Where the paper's own convention differs — `\S\ref{...}` instead of `\Cref`, a
 `$ $\\` after the heading, section names instead of labels — follow the paper,
 not this file. Add a label to a section that has none rather than referring to
@@ -135,8 +161,9 @@ extended. The only question is whether the paper has moved under it.
    that moved is mentioned in the paragraph of its new section. A reordering of
    the sections reorders the paragraphs.
 
-**The level of detail is preserved, both ways.** A new paragraph is as detailed
-as the paragraphs around it — if the existing ones name one theorem each, the
+**The level of detail is preserved, both ways**, and the measure is the
+subsection in front of you, not §4a. A new paragraph is as detailed as the
+paragraphs around it — if the existing ones name one theorem each, the
 new one names one theorem. Do not add subsection-level detail to a subsection
 that has none, do not add a statement to a paragraph that already describes its
 section, and do not shorten a detailed paragraph because a shorter one would do.

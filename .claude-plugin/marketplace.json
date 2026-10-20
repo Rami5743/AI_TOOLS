@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Marketplace exposing the AI_TOOLS skills as a single Claude Code plugin.",
-    "version": "0.13.0"
+    "version": "0.14.0"
   },
   "plugins": [
     {
       "name": "ai-tools",
       "source": "./",
-      "description": "Skills for working on mathematical papers in LaTeX — auditing a draft's strategy, auditing and filling proofs, finding citations in the literature, repairing display formulas, writing the roadmap of its sections, marking notation for an index — and for writing about them in chat."
+      "description": "Skills for working on mathematical papers in LaTeX — auditing a draft's strategy, auditing and filling proofs, finding citations in the literature, repairing display formulas, writing the roadmap of its sections, marking notation for an index, fixing spelling, resolving the `??` reference placeholders, and running the whole finishing pass — and for writing about them in chat."
     }
   ]
 }
