@@ -27,7 +27,7 @@ stage, the stage's skill wins.
 | # | Stage | Skill | Touches the paper |
 |---|---|---|---|
 | 1 | Correctness | `math-audit` | no — adds `math-audit.tex` only |
-| 2 | Proofreading | `fix-spelling` | words only, where certain — adds `fix-spelling.tex` |
+| 2 | Proofreading | `fix-spelling` | words, and slips of the pen in formulas, where certain — adds `fix-spelling.tex` |
 | 3 | Index of notation | `index-notations`, which ends by invoking `link-notations` | marks and links |
 | 4 | Display formulas | `tex-displays` | layout of displays |
 | 5 | Reference placeholders | `fill-references` | the `??` that stand for references |
@@ -64,9 +64,11 @@ say in the report which stages did not run.
   audit reports, the author decides. The same goes for what stage 2 notices
   about the mathematics while reading: it is recorded, not repaired. Writing
   proofs is `fill-proofs`, and it is not part of this pass.
-- **Prose does not change beyond a correction that is certain.** Stage 2 fixes
-  spelling, typos and grammar where there is one correction and names the rest
-  in its own report. It is not a copy-edit, and it does not touch style.
+- **Nothing changes beyond a correction that is certain.** Stage 2 fixes
+  spelling, typos and grammar where there is one correction, and a slip of the
+  pen inside a formula — a variable called by the wrong name — on the same
+  terms. It names the rest in its own report. It is not a copy-edit, it does
+  not touch style, and it changes no claim.
 - Work on the branch the session is on, and do not open a pull request unless
   asked.
 

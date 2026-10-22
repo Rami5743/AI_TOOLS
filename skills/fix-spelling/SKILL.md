@@ -1,14 +1,17 @@
 ---
 name: fix-spelling
 description: >-
-  Read a LaTeX paper through, word by word, and correct its spelling mistakes,
-  typos and grammar — but only where the correction is certain. Everything
+  Read a LaTeX paper through, word by word and symbol by symbol, and correct
+  its spelling mistakes, its typos in prose and in formulas, and its grammar —
+  but only where the correction is certain. Everything
   uncertain, and every other problem noticed on the way, goes into a dedicated
   report instead of into the paper. Use when the user asks to fix the spelling,
   to correct the typos or the grammar, to proofread the paper, or says a draft
-  is full of mistakes. Mathematics, macros, labels, citation keys and anything
-  not printed are never touched, and style and phrasing are reported rather
-  than changed. Invoked by process-paper as its proofreading stage.
+  is full of mistakes. A mathematical slip of the pen — a variable called by
+  the wrong name, an index that the line above fixes otherwise — is corrected
+  on the same terms, but a real mathematical mistake is never repaired, and
+  neither are macros, labels, citation keys, anything not printed, or style and
+  phrasing, all of which go in the report instead. Invoked by process-paper as its proofreading stage.
 ---
 
 > **Precedence.** This file, from the `Rami5743/AI_TOOLS` repository, is the
@@ -41,7 +44,9 @@ draft, and only reading finds them.
 
 Read everything that is printed: the abstract, the section titles, the
 footnotes, the captions, the text inside statements and proofs, the text parts
-of an itemised list. Read the bibliography entries too — a misspelled author
+of an itemised list. **Read the formulas as well**, closely enough to see which
+letter stands for what — a variable that changes its name halfway through a
+chain is invisible to anyone skimming the displays. Read the bibliography entries too — a misspelled author
 name is a real mistake.
 
 Work in passes of a hundred and fifty to two hundred lines, and **do not edit
@@ -70,6 +75,12 @@ reading is how the reading stops being careful.
 - **The capitalisation of a heading**, when the paper's other headings settle
   the question — `\subsection{structure of the paper}` in a paper whose every
   other heading is capitalised.
+- **A typo inside a formula**, on exactly the same terms as one in prose: a
+  variable called by the wrong name, an index or a subscript that the rest of
+  the line fixes otherwise, a missing prime, bar or hat that every other
+  occurrence carries, a mismatched delimiter. A lemma stated "for every $n$"
+  whose proof writes $m$ once among ten $n$'s, or a $\bfG_y$ in a chain whose
+  every other term is $\bfG_x$ and in which no $y$ was ever introduced.
 
 ## 3. What "certain" means
 
@@ -92,11 +103,30 @@ It is **not** certain, and it goes to the report, when:
 
 When in doubt, it is not certain.
 
+### A mathematical typo is not a mathematical mistake
+
+The line between them is what the correction does to the claim. **A typo is a
+place where the source and what the paper means have come apart in the
+writing** — repairing it changes no claim, and the correct symbol is forced by
+the sentence or by the line it sits in, while the wrong one was introduced
+nowhere. **A mistake is a place where what the paper means is wrong**, and
+repairing it would change what the paper asserts.
+
+So these are corrected: a variable renamed in the middle of an argument, an
+index that contradicts the one just fixed, a missing decoration that every
+other occurrence carries.
+
+And these never are, however plainly wrong they look: the value of a constant,
+an exponent, the direction of an inequality, a sign, a quantifier, a
+hypothesis, a bound, the choice of one object over another. Each of them is a
+claim. They go in the report, in one sentence, for `math-audit`.
+
 ## 4. Never touched
 
-- **Anything in math mode.** A symbol is not a word, and `$\Sp_{2n}$`,
-  `$\bfG$`, `$\varpi$` are never corrected. A word inside `\text{...}` is the
-  author's choice.
+- **A symbol as spelling.** A symbol is not a word: `$\Sp_{2n}$`, `$\bfG$`,
+  `$\varpi$` are the paper's notation and are never "corrected" into something
+  more usual, and a word inside `\text{...}` is the author's choice. What §2
+  allows inside a formula is a slip of the pen, nothing else.
 - **Macro names, label names, citation keys, bib keys, file names.** A label
   spelled `\label{thm:simplectic}` keeps its spelling — renaming it is a
   different job with a different risk, and it belongs in the report.
@@ -105,8 +135,9 @@ When in doubt, it is not certain.
 - **British versus American.** Find the paper's majority and leave both it and
   the minority alone.
 - **The paper's own terminology**, however unusual, and any word it defines.
-- **The mathematics.** No statement, no formula, no hypothesis, not even to
-  repair what looks like a slip of the pen. It goes in the report.
+- **The mathematics.** No claim changes. Not a statement, not a hypothesis,
+  not a constant, not an inequality — and not a formula either, beyond the
+  slips of the pen of §2. Everything else goes in the report.
 
 ## 5. Applying the corrections
 
@@ -135,8 +166,10 @@ Compile before and after.
   changed can reflow a paragraph. Check the reflow is local and has not pushed
   a display across a page break that a sentence refers to.
 - Read the whole `git diff --word-diff`. Every change is one you decided on.
-- Confirm no hunk is inside math: grep the diff for `$`, `\begin{align`,
-  `\begin{equation`.
+- List the hunks that fall inside math — grep the diff for `$`,
+  `\begin{align`, `\begin{equation` — and check that every one of them is on
+  your list of mathematical typos and none is anything else. That list is
+  short. If it is long, you have been repairing mathematics.
 
 ## 8. The report
 
