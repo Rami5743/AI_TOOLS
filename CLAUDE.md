@@ -76,9 +76,18 @@ alone — no manifest field names it.
    the plugin root, and both warn that this repo's `CLAUDE.md` "is not loaded as
    project context" — true for a repo that *consumes* the plugin, but this
    `CLAUDE.md` is for whoever works *in this* repo, so the warning is expected.
-   `--strict` turns it into a failure. That one warning is the only output any
-   of the three may produce. The first and the third also read
+   `--strict` turns it into a failure. That is the only warning about this
+   repository any of the three may produce. The first and the third also read
    `hooks/hooks.json` and report which events the module hooks.
+
+   The first and the third additionally print a block of **plugin directory
+   checks**. Those are about submitting the plugin to the public catalog, not
+   about this repository: they do not change the result, they fail the command
+   only under `--profile directory`, and this plugin is not submitted anywhere
+   — it is private, `sources/pdf/` makes it unpublishable, and consumers pull
+   it by git ref. Two of them are expected and are to be left alone:
+   `LICENSE_MISSING` and `ICON_MISSING`. Anything else in that block is new
+   and worth reading once.
 
    When the change touched `hooks/`, also run the tests:
 
