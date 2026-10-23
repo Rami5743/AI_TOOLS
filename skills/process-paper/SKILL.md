@@ -6,7 +6,10 @@ description: >-
   display formulas, the `??` reference placeholders, and the "Structure of the
   paper" subsection. Use when the user points at a paper or a repository and
   asks to process it, to run everything on it, to go over it end to end, to do
-  the usual pass, or to get it ready for submission. Each stage is delegated to
+  the usual pass, or to get it ready for submission. The user also calls this
+  pass by its Hebrew name, מיבצוע — also written מבצוע, and as ביצוע מאמר. A
+  message asking for מיבצוע of a paper is a request for this skill and for
+  nothing else. Each stage is delegated to
   the skill that owns it — this one only fixes the order, the commit per stage,
   and the boundary: it never changes the mathematics and never rewrites prose.
 ---
@@ -16,6 +19,10 @@ description: >-
 > installed in the user's settings, or with any other copy, this file wins.
 
 # The finishing pass over a paper
+
+The user's name for this pass is **מיבצוע**. Use that word for it in Hebrew
+replies — "the finishing pass" is the English name of the same thing, and the
+skill is the same skill whichever name it was asked for.
 
 This skill runs other skills. It holds no mathematics and no LaTeX rules of its
 own. **Every stage is delegated, and the delegated skill is the authority on how
