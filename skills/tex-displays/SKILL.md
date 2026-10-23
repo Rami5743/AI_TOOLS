@@ -120,29 +120,29 @@ When the justification is a display that currently has no number, give it one: t
 
 ## Step 6 — Report
 
-Write `display-formula-report.md` at the repo root and summarize it briefly in the chat. Keep entries anchored to `file:line` so they're navigable:
+Write `display-formula-report.md` at the repo root and summarize it briefly in the chat. Keep entries anchored to `file:line` so they're navigable, and give each one a tag: `B1`, `B2`, … for a re-broken display, `M1`, … for a merged chain, `J1`, … for a justification added, `U1`, … for a step whose justification the paper does not supply, `L1`, … for a display left alone deliberately. The tags are what the author quotes back, so they are stable: a tag is assigned once, stays with its item, and is never reused. A later pass over the same paper appends a new item with the next free number of its list instead of renumbering the list, and an item that goes away leaves its number behind rather than passing it on.
 
 ```markdown
 # Display formula pass
 
 ## Re-broken (N)
-- main.tex:46 `eq:main` — 13pt over; equation+split, label preserved.
+- **B1** main.tex:46 `eq:main` — 13pt over; equation+split, label preserved.
 
 ## Merged chains (N)
-- main.tex:52-62 — three displays → one align*; the connective "Hence, using
+- **M1** main.tex:52-62 — three displays → one align*; the connective "Hence, using
   admissibility," moved into \intertext.
 
 ## Justifications added (N)
-- main.tex:55 step 2→3 — \overset{Lem. \ref{lem:cross}}{=} (cross terms vanish).
-- main.tex:78 — numbered the identity display as eq:square, cited via \eqref.
+- **J1** main.tex:55 step 2→3 — \overset{Lem. \ref{lem:cross}}{=} (cross terms vanish).
+- **J2** main.tex:78 — numbered the identity display as eq:square, cited via \eqref.
 
 ## Steps needing justification, not found in the paper (N)
-- main.tex:58 `\E[S_n^2] \le \frac{1}{\sqrt{n}}\sum w_i \E[X_i^2]`
+- **U1** main.tex:58 `\E[S_n^2] \le \frac{1}{\sqrt{n}}\sum w_i \E[X_i^2]`
   — uses $w_i \le 1/\sqrt{n}$; Def. \ref{def:admissible} gives admissibility but
   the step also needs $\E[X_i^2] \ge 0$, which is nowhere stated.
 
 ## Left alone deliberately (N)
-- main.tex:90 — two displays separated by a case distinction; merging would hide it.
+- **L1** main.tex:90 — two displays separated by a case distinction; merging would hide it.
 ```
 
 ## Display stays display

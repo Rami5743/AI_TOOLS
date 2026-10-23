@@ -117,3 +117,7 @@ One line per stage: done, nothing to do, skipped and why, or reverted and why.
 Then the things the user has to act on — the questions collected along the way,
 and the three reports whose contents are still open, `math-audit.tex`,
 `notation-consistency.tex` and `fix-spelling.tex`.
+
+Every open item is named by the tag its own report gave it (`Q3`, `U1`, `P2`),
+so that the user can answer by quoting the tag and a later run of the same stage
+still has the item under that name.

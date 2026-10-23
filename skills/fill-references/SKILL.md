@@ -139,3 +139,11 @@ why it stayed, and for an external one the evidence — which PDF, which page.
 Then two lists, which are the only things the user has to act on: the sources
 you could not reach and need uploaded, and the placeholders left ambiguous with
 their candidates.
+
+Every row of the table carries a tag, `P1`, `P2`, …, in its first column, and
+the two lists call their entries back by those tags rather than repeating the
+locations. The tags are what the author quotes back, so they are stable: a tag
+is assigned once, stays with its item, and is never reused. A later pass over
+the same paper appends a new item with the next free number of its list
+instead of renumbering the list, and an item that goes away leaves its number
+behind rather than passing it on.

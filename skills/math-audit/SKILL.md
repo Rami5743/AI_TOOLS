@@ -116,7 +116,9 @@ Structure:
 
 Each finding, in this order: **location** (`Lemma 3.2, main.tex:214`) → **what the paper claims** (quoted or paraphrased precisely) → **the problem** in one or two sentences → **the evidence** (counterexample worked out, or the failing step with what it would need) → **severity** (what breaks downstream) → **suggested fix** if there is an evident one, marked as a suggestion — a citation (with the exact item, read in the source) when one exists, a proof only when none does.
 
-Coverage is a table: statement, verdict (`ok` / `false` / `gap` / `not checked`), and for `not checked` a one-line reason. Auditing being incomplete is fine and normal; hiding that it was incomplete is not.
+Every finding carries a tag at the head of its subsection — `F1`, `F2`, … for a false statement, `G1`, `G2`, … for a gap in a proof, `T1`, … for a true but mis-proved one, as in `\subsection*{G2. Lemma 4.7, main.tex:311}`. The tags are what the author quotes back, so they are stable: a tag is assigned once, stays with its item, and is never reused. A later pass over the same paper appends a new item with the next free number of its list instead of renumbering the list, and an item that goes away leaves its number behind rather than passing it on.
+
+Coverage is a table: statement, verdict (`ok` / `false` / `gap` / `not checked`), and for `not checked` a one-line reason. Its rows need no tag, the statement naming each of them. Auditing being incomplete is fine and normal; hiding that it was incomplete is not.
 
 If nothing is found, say so plainly in one paragraph and still give the coverage table. A short report backed by real coverage is a good outcome, and padding it with the noise categories above destroys its value.
 

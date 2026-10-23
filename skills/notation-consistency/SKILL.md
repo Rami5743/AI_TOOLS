@@ -255,6 +255,15 @@ why they do not, in the warnings section), and a **suggested rename** where one
 is evident, marked as a suggestion. Name which of the two uses is the one to
 keep — usually the one with more occurrences, or the one the literature fixes.
 
+Every finding carries a tag at the head of its subsection or row: `X1`, `X2`,
+… for a clash, `W1`, … for a warning, `D1`, … for a notation defined twice,
+`S1`, … for a stylistic inconsistency, `I1`, … for an index-coverage entry. The
+tags are what the author quotes back, so they are stable: a tag is assigned once,
+stays with its item, and is never reused. A later pass over the same paper
+appends a new item with the next free number of its list instead of renumbering
+the list, and an item that goes away leaves its number behind rather than
+passing it on. The inventory rows need no tag, the symbol naming each of them.
+
 The inventory goes in as a table: symbol, meaning, scope, defining site, marked
 for the index or not. It is what makes the rest of the report checkable, and it
 is useful to the author on its own.

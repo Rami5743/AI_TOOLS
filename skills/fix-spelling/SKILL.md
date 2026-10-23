@@ -192,6 +192,14 @@ The first section exists so the author can spot-check the silent edits. The
 second is the one to read. If a section is empty, say so in one line rather
 than dropping it.
 
+Every item carries a tag, printed first in its row or at the head of its line:
+`A1`, `A2`, … in *Corrections applied*, `Q1`, `Q2`, … in *Left for the
+author*, `O1`, `O2`, … in *Other problems noticed*. The tags are what the
+author quotes back, so they are stable: a tag is assigned once, stays with its
+item, and is never reused. A later pass over the same paper appends a new item
+with the next free number of its list instead of renumbering the list, and an
+item that goes away leaves its number behind rather than passing it on.
+
 Commit the paper's corrections and the report together, and say in chat how
 many corrections went in, how many questions came out, and that the report
 compiles.

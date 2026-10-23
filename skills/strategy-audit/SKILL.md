@@ -138,6 +138,14 @@ edited it; the strategy; the condition-by-condition audit; a table with one row 
 condition and its verdict; recommendations in order of importance; the separate list of
 proof obligations.
 
+Every item carries a tag at the head of its row or line: `C1`, `C2`, … for the
+conditions, `R1`, … for the recommendations, `O1`, … for the proof
+obligations. The tags are what the author quotes back, so they are stable: a
+tag is assigned once, stays with its item, and is never reused. A later pass
+over the same paper appends a new item with the next free number of its list
+instead of renumbering the list, and an item that goes away leaves its number
+behind rather than passing it on.
+
 Keep a scratch directory for the LaTeX build and notes, so only the two finished files
 land in the repository.
 
