@@ -26,6 +26,7 @@ stage, the stage's skill wins.
 
 | # | Stage | Skill | Touches the paper |
 |---|---|---|---|
+| 0 | The shared style file | `sync-style-file` | `MyCommA.sty` and the files beside it, not the paper |
 | 1 | Correctness | `math-audit` | no — adds `math-audit.tex` only |
 | 2 | Proofreading | `fix-spelling` | words, and slips of the pen in formulas, where certain — adds `fix-spelling.tex` |
 | 3 | Index of notation | `index-notations`, which ends by invoking `link-notations` | marks and links |
@@ -33,9 +34,12 @@ stage, the stage's skill wins.
 | 5 | Reference placeholders | `fill-references` | the `??` that stand for references |
 | 6 | Structure of the paper | `structure-of-the-paper` | the roadmap subsection |
 
-Stage 1 comes first because it is read-only, so its report describes the paper
-the user handed over rather than the paper this pass produced. Stage 6 comes
-last and usually has nothing to do, which is its normal outcome.
+Stage 0 comes before everything because every later stage compiles against the
+style file, and stage 3 cannot work at all against an old `\mdef`. It does not
+touch `main.tex`, so stage 1 still reads the paper as the user handed it over.
+Stage 1 is next because it is read-only, so its report describes that paper
+rather than the one this pass produced. Stage 6 comes last and usually has
+nothing to do, which is its normal outcome.
 
 The user may name a subset, reorder the stages or drop one. Then do that, and
 say in the report which stages did not run.
@@ -48,7 +52,8 @@ say in the report which stages did not run.
   the paper does not compile before stage 1, say so and stop. Nothing below can
   be verified against a paper that does not build.
 - **Compile and commit at the end of each stage**, with the stage named in the
-  commit message. One commit per stage, never one for two: a stage that turns
+  commit message. Stage 0's commit is the style file and what came with it,
+  never mixed with a change to the paper. One commit per stage, never one for two: a stage that turns
   out wrong has to be revertible on its own.
 - **A stage that leaves the paper not compiling is reverted**, not patched.
   `git checkout -- <files>`, record what happened, and go on to the next stage.
