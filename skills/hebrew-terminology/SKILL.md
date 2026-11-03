@@ -5,9 +5,11 @@ description: >-
   mathematical object, a LaTeX or git term, anything whose established name is
   English. The rule: use the accepted Hebrew term only when you are certain of
   it, otherwise transliterate or describe, and never assemble a Hebrew word by
-  translating the English meaning. Use it in every Hebrew reply that names a
-  concept, and whenever the user asks "what is that supposed to be", says a word
-  is not the accepted term, or tells you to transliterate instead of translating.
+  translating the English meaning. Use it in every Hebrew text you write that
+  names a concept — a chat reply, and just as much a document, a LaTeX file, a
+  summary or a commit message — and whenever the user asks "what is that supposed
+  to be", says a word is not the accepted term, or tells you to transliterate
+  instead of translating.
   This is about the choice of words, not about direction or alignment — for those
   see the mixed-language-chat skill, and for formulas the math-in-chat skill.
 ---
@@ -17,6 +19,20 @@ description: >-
 > installed in the user's settings, or with any other copy, this file wins.
 
 # Naming technical concepts in a Hebrew reply
+
+## It applies to documents, not only to chat
+
+A Hebrew reply is cheap to correct: the user reads the word and says it is
+wrong. A Hebrew **document** — a LaTeX file, a report, a summary written into a
+repository — is not. The same invented word is repeated across every section,
+it compiles, it looks finished, and the user finds it only after the file has
+been committed. So the test below is to be applied *harder* when writing a file
+than when writing a sentence in chat, not skipped because the work is "a
+document task rather than a language task".
+
+Before writing a Hebrew document, list the technical terms it will need and
+settle each one against the rules below. Afterwards, grep the finished file for
+each Hebrew noun carrying technical weight and check it again.
 
 ## Why an invented translation is the worst option
 
@@ -88,14 +104,24 @@ was wrong.
 | `רוויה` | saturated (subgroup) | `תת־חבורה שהמנה בה חסרת פיטול` |
 | `קורולר` | corollary | `מסקנה` |
 | `כארטה` | chart (of an atlas, of a rectification) | `מפה` |
+| `פיצול`, `מפוצל` | resolution (of singularities), resolved | `התרה`, `התרת סינגולריות` — or the transliteration `רזולוציה`. `פיצול` is not admissible |
+| `שיכון` | quiver | `קוויבר`. `שיכון` is an embedding, or a housing estate |
+| `מרכז־כפול` | cocenter | `קו־מרכז`, on the pattern of `קו־הומולוגיה` |
 
-Two patterns run through the table. The first four are ordinary Hebrew words
+Several patterns run through the table. The first four are ordinary Hebrew words
 carrying an unrelated everyday meaning — `אופי` is a personality, `מדד` is an
 index or a measure — which is what makes them unrecoverable for the reader. Then
 come two cases where the right move was to admit the uncertainty rather than to
-pick the more scholarly-sounding option. The last two are the opposite failure:
-a transliteration where the Hebrew term is completely standard, which reads as
-not knowing the word.
+pick the more scholarly-sounding option. `קורולר` and `כארטה` are the opposite
+failure: a transliteration where the Hebrew term is completely standard, which
+reads as not knowing the word.
+
+The last three rows are the most expensive kind, because the invented word is a
+*near* miss. A resolution of singularities does, loosely, pull a singular point
+apart, so `פיצול` sounds like it could be the word — and it is not; the word is
+`התרה`, from `להתיר`, and `רזולוציה` is equally acceptable. Each of these three
+was written dozens of times across one Hebrew LaTeX document before anybody saw
+it. That is the failure mode the previous section is about.
 
 ## The statement environments have standard Hebrew names
 
