@@ -23,6 +23,8 @@ test('the prose style rule is the last section of the system prompt', async ($, 
   expect(ours).toHaveLength(1)
   expect(ours[0]!.scope).toBe('session')
   expect(ours[0]!.text).toContain('semicolon')
+  expect(ours[0]!.text).toContain('Writing Hebrew')
+  expect(ours[0]!.text).toContain('inline math span')
   expect(sections[sections.length - 1]!.id).toBe(SECTION_ID)
 })
 

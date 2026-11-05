@@ -107,6 +107,7 @@ was wrong.
 | `פיצול`, `מפוצל` | resolution (of singularities), resolved | `התרה`, `התרת סינגולריות` — or the transliteration `רזולוציה`. `פיצול` is not admissible |
 | `שיכון` | quiver | `קוויבר`. `שיכון` is an embedding, or a housing estate |
 | `מרכז־כפול` | cocenter | `קו־מרכז`, on the pattern of `קו־הומולוגיה` |
+| `ייצוג`, `תורת הייצוגים` | representation, representation theory | `הצגה`, `תורת ההצגות` |
 
 Several patterns run through the table. The first four are ordinary Hebrew words
 carrying an unrelated everyday meaning — `אופי` is a personality, `מדד` is an
@@ -122,6 +123,13 @@ apart, so `פיצול` sounds like it could be the word — and it is not; the w
 `התרה`, from `להתיר`, and `רזולוציה` is equally acceptable. Each of these three
 was written dozens of times across one Hebrew LaTeX document before anybody saw
 it. That is the failure mode the previous section is about.
+
+`ייצוג` for *representation* deserves a line of its own, because it is the most
+common word in this subject and the wrong one. The Hebrew is `הצגה`, and the
+field is `תורת ההצגות` — not `תורת הייצוגים`. `ייצוג` is ordinary Hebrew for
+*representing* in the everyday sense, and it is what the dictionary offers, which
+is exactly why it gets written. Every compound follows: `הצגה אי־פריקה`,
+`הצגות ממימד סופי`, `הצגת הערכה`, `חוג ההצגות`, `קטגוריית ההצגות`.
 
 ## The statement environments have standard Hebrew names
 
