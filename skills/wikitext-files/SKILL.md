@@ -33,6 +33,24 @@ inline, everywhere, and is ready to select.
 This holds for the downloaded original as much as for the edited result —
 keeping a `before.txt` next to an `after.txt` is what makes a diff readable.
 
+## A file alone is not copyable
+
+In the Claude Code app the file is the record, not the delivery. Its preview
+offers no way to select the text, so the user ends up with a file they cannot
+paste from. Deliver the markup as well as storing it:
+
+* **Short** (a template parameter, a table of a few rows) — paste it in the
+  reply inside a fenced code block, which the app gives a copy button.
+* **Long** (a whole page, template or family tree) — publish it as an artifact:
+  one page holding the markup in a `<pre>`, with a copy button above it that
+  calls `navigator.clipboard.writeText` and falls back to selecting the `<pre>`
+  when the call is refused. Give the page `direction: rtl` chrome when the wiki
+  is Hebrew, and keep the `<pre>` itself `dir="ltr"` so the markup's own
+  structure stays readable.
+
+The `.txt` file stays in the repository either way: it is what the next session
+diffs against and edits.
+
 ## What goes inside
 
 The file is pasted as a whole, so it must be exactly what the wiki should
