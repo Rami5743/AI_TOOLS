@@ -3,7 +3,8 @@ name: process-paper
 description: >-
   Run the full finishing pass over a mathematical paper, stage by stage: the
   correctness audit, the notation audit, the spelling pass, the notation index
-  and its links, the display formulas, the `??` reference placeholders, and the
+  and its links, the display formulas, the `??` reference placeholders together
+  with the freshness of the bibliography, and the
   "Structure of the paper" subsection. Use when the user points at a paper or a repository and
   asks to process it, to run everything on it, to go over it end to end, to do
   the usual pass, or to get it ready for submission. The user also calls this
@@ -39,7 +40,7 @@ stage, the stage's skill wins.
 | 3 | Proofreading | `fix-spelling` | words, and slips of the pen in formulas, where certain — adds `fix-spelling.tex` |
 | 4 | Index of notation | `index-notations`, which ends by invoking `link-notations` | marks and links |
 | 5 | Display formulas | `tex-displays` | layout of displays |
-| 6 | Reference placeholders | `fill-references` | the `??` that stand for references |
+| 6 | References | `fill-references` | the `??` that stand for references, and bibliography entries that have gone stale |
 | 7 | Structure of the paper | `structure-of-the-paper` | the roadmap subsection |
 
 Stage 0 comes before everything because every later stage compiles against the

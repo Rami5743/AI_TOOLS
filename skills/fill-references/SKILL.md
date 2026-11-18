@@ -9,8 +9,10 @@ description: >-
   complete the citations of a draft. An external reference is cited only after
   the source has been found and read, a placeholder whose target is not certain
   keeps its `??` and gets the guess written beside it, and a hint left next to a
-  placeholder is spent and then deleted. Invoked by process-paper as its
-  reference stage.
+  placeholder is spent and then deleted. The same stage also checks that the
+  entries the paper cites are still current — a work "in preparation" that now
+  has an arXiv number, an arXiv preprint that has since been published, a
+  missing year. Invoked by process-paper as its reference stage.
 ---
 
 > **Precedence.** This file, from the `Rami5743/AI_TOOLS` repository, is the
@@ -100,7 +102,47 @@ paper's own bibliography, then the open repositories.
 - A work cited for the first time gets its entry added to the paper's `.bib`,
   with the fields the paper's other entries carry.
 
-## 5. When you are not sure: the guess goes beside the `??`
+## 5. The entries that are already in the bibliography
+
+A reference rots. A preprint acquires an arXiv number, an arXiv paper is
+published, a year was never filled in. **Once per pass, every entry the paper
+actually cites is checked for freshness**, whether or not the paper has any
+`??` left. Collect the cited keys from the source, not the whole `.bib` — an
+uncited entry is not this skill's business.
+
+For each cited entry:
+
+- **"In preparation", "preprint", "to appear", or no number at all.** Search
+  for the exact title on arXiv — `https://export.arxiv.org/api/query?search_query=all:"<title>"`
+  returns the record as XML. If the work is there now, fill in the eprint
+  number, the primary class and the year.
+- **An arXiv entry.** Read the arXiv record for a `journal_ref` or a `doi`. If
+  the work has since appeared, add the journal data and keep the arXiv number.
+  Then re-check every item number cited from it: the numbering of the published
+  version is not the numbering of the preprint, and §4 governs what to do.
+- **No year.** Add it, from the record.
+- **The record is the source.** The arXiv number, the year and the author list
+  come from the arXiv or publisher record, never from memory.
+
+**An author list that disagrees with the record is reported, not corrected.**
+Who the authors of a work are is the author's call, not a bibliographic detail:
+an extra name on the record may be the author of an appendix. Say which record
+says what, and leave the entry alone.
+
+**A number that does not print is not there.** The field the bibliography style
+reads is the one that counts: `alpha.bst` and the other standard styles ignore
+`eprint` and `archivePrefix` entirely, so an entry whose arXiv number lives only
+in those fields comes out of the build with no number at all. Put it where the
+style prints it — `howpublished` for `@misc`, `note`, or the `journal` of an
+`@article` — and keep the structured fields beside it for the styles that do use
+them. **Verify by reading the generated `.bbl`**, which is what the paper
+prints, not the `.bib`, which is what you wrote.
+
+Entries are edited in the paper's `.bib`. If the user keeps a central library
+(the `sources/` folder of `AI_TOOLS`, see **find-citation**), say which of its
+entries are stale too; updating it is a separate, offered change.
+
+## 6. When you are not sure: the guess goes beside the `??`
 
 The `??` stays in the printed text. The guess goes next to it in the source,
 where the author will see it — the project's query macro if it has one,
@@ -111,7 +153,7 @@ A guess is written only when there is something to guess from.
 writing. A plausible-looking citation with no evidence behind it is exactly what
 this skill exists to prevent.
 
-## 6. What never happens
+## 7. What never happens
 
 - A `??` of the second kind is not touched, not even to tidy it.
 - A `??` is never deleted and left empty.
@@ -121,7 +163,7 @@ this skill exists to prevent.
   reference, leave the `??` and report it.
 - Nothing outside the placeholder sites and their spent hints changes.
 
-## 7. Verify
+## 8. Verify
 
 Compile before and after.
 
@@ -132,7 +174,7 @@ Compile before and after.
 - Every new `\cite` key resolves in the `.bib`.
 - Read the whole `git diff`. Every hunk is a placeholder site or a spent hint.
 
-## 8. Report
+## 9. Report
 
 A table: location (`main.tex:124`), the placeholder as it was, what it became or
 why it stayed, and for an external one the evidence — which PDF, which page.
