@@ -104,6 +104,7 @@ was wrong.
 | `רוויה` | saturated (subgroup) | `תת־חבורה שהמנה בה חסרת פיטול` |
 | `קורולר` | corollary | `מסקנה` |
 | `כארטה` | chart (of an atlas, of a rectification) | `מפה` |
+| `טופס`, `טפסים` | a differential form, e.g. the top form of a chart | `תבנית`, `תבניות`. `טופס` is a sheet to fill in |
 | `פיצול`, `מפוצל` | resolution (of singularities), resolved | `התרה`, `התרת סינגולריות` — or the transliteration `רזולוציה`. `פיצול` is not admissible |
 | `שיכון` | quiver | `קוויבר`. `שיכון` is an embedding, or a housing estate |
 | `מרכז־כפול` | cocenter | `קו־מרכז`, on the pattern of `קו־הומולוגיה` |
