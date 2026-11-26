@@ -9,7 +9,8 @@ With `--project`, the scene directories are `<project>/scenes/*/`, taken in
 lexical order — which is why they are numbered `01`, `02`, …. Each contributes
 the one `.mp4` under its `out/` and, if present, its `subtitles.srt`. The
 default output is `<project>/final/<project name>.mp4` with the merged track
-beside it.
+beside it. `--burn` also writes `<name>-subtitled.mp4`, the same video with
+the merged track burned into the picture (in the style of the previews).
 
 Scenes can also be listed by hand:
 
@@ -115,6 +116,13 @@ def collect(project: str) -> tuple[list[str], list[str | None], list[str]]:
     return videos, subs, names
 
 
+# The style of the burned-in subtitles: the one review-loop.md uses for previews.
+# Encoding=-1 lets libass take the base direction of each line from its text,
+# which a right-to-left subtitle needs.
+STYLE = ("FontName=DejaVu Sans,FontSize=16,Encoding=-1,PrimaryColour=&H00FFFFFF,"
+         "OutlineColour=&H00000000,BorderStyle=1,Outline=1.2,Shadow=0,MarginV=8")
+
+
 def concat(videos: list[str], out: str, burn: str | None) -> None:
     os.makedirs(os.path.dirname(os.path.abspath(out)) or ".", exist_ok=True)
     listing = os.path.abspath(out) + ".concat.txt"
@@ -126,7 +134,7 @@ def concat(videos: list[str], out: str, burn: str | None) -> None:
             "-f", "concat", "-safe", "0", "-i", listing]
     if burn:
         escaped = burn.replace("\\", "\\\\").replace(":", r"\:").replace("'", r"\'")
-        attempts = [base + ["-vf", f"subtitles='{escaped}'",
+        attempts = [base + ["-vf", f"subtitles='{escaped}':force_style='{STYLE}'",
                             "-c:v", "libx264", "-pix_fmt", "yuv420p",
                             "-crf", "18", out]]
     else:
@@ -178,7 +186,7 @@ def main() -> None:
         videos, subs, names = collect(args.project)
         out = args.out or os.path.join(
             args.project, "final",
-            os.path.basename(os.path.normpath(args.project)) + ".mp4")
+            os.path.basename(os.path.abspath(args.project)) + ".mp4")
     elif args.videos:
         videos = args.videos
         names = [os.path.basename(v) for v in videos]
@@ -205,7 +213,11 @@ def main() -> None:
     count = merge_subs(subs, offsets, srt_out)
     print(f"\nwrote {os.path.abspath(srt_out)}  ({count} cues)")
 
-    concat(videos, out, srt_out if args.burn else None)
+    concat(videos, out, None)
+    if args.burn:
+        burned = os.path.splitext(out)[0] + "-subtitled.mp4"
+        concat(videos, burned, srt_out)
+        print(f"wrote {os.path.abspath(burned)}  (subtitles burned in)")
     print(f"wrote {os.path.abspath(out)}  ({duration(out):.2f} s)")
     if abs(duration(out) - total) > 0.25:
         print("  WARNING: the joined video is not the sum of its scenes. "
