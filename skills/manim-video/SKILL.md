@@ -225,7 +225,8 @@ One scene at a time, to completion. The graphic style is **Manim's defaults**,
 which are the 3Blue1Brown style: dark background, white strokes, the built-in
 palette for accents. Do not set a theme, do not import a style file, do not
 restyle what the defaults already do. `references/manim-craft.md` holds the
-idioms, the pitfalls and the rendering commands.
+idioms, the pitfalls and the rendering commands, and the rules for zooms and
+changes of scale, which the user laid down and which hold for every video.
 
 The loop, per scene:
 
@@ -302,3 +303,4 @@ in chat.
 | `scripts/assemble.py` | joining the scene videos and merging the subtitle files |
 | `scripts/timing.py` | the clock a scene plays against: animations at the absolute times of `timing.json` |
 | `scripts/zoomline.py` | a number line that really zooms — the axis stretches and ticks travel with their values |
+| `scripts/rescale.py` | a change of scale (linear to log, any rescaling): one map for curves, ticks and numbers, numbers morphing between notations |

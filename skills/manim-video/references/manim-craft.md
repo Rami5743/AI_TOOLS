@@ -90,22 +90,55 @@ A line that mixes Hebrew with a formula is two mobjects, not one — a `Text` fo
 the Hebrew and a `MathTex` for the formula, arranged with `VGroup(...).arrange`.
 Putting a formula inside a Hebrew `Text` gets it reordered.
 
-## Zooms
+## Zooms and changes of scale
 
-A zoom is the axis stretching, not one number line morphing into another.
-`ReplacementTransform(coarse_line, fine_line)` reads as a window growing over
-a fixed axis. Use `scripts/zoomline.py`: a number line whose visible range and
-place on screen follow a `ValueTracker`, with ticks and numbers attached to
-their values, so that they travel outward as the axis stretches, and with finer
-ticks and numbers fading in as the space between them opens up (and out as it
-closes). Interpolate the visible width **geometrically** for a constant zoom
-speed, and attach anything that marks a range of values — a highlighted window
-— to those values, so that it stretches or shrinks with the axis on its own.
+These rules are the user's, given after seeing drafts that broke them. They
+hold for every change in how an axis maps values to positions: a zoom in or
+out, a pan, a switch from linear to logarithmic.
 
-The same principle carries a change of scale: switching an axis from linear to
-logarithmic is best done by moving every point attached to a value $n$ — curve
-points, ticks, numbers — from $x_{\rm lin}(n)$ to $x_{\log}(n)$, not by
-cross-fading two sets of numbers.
+1. **Everything is attached to a value.** Every tick, every number, every
+   point of every curve belongs to a value $n$, and during the change it moves
+   to where the new scale puts $n$ — continuously, and all of them by **one
+   and the same map**. Nothing is morphed from one picture into another, and
+   nothing is cross-faded between two static layouts: a coarse number line
+   transformed into a fine one reads as a window growing over a fixed axis.
+2. **A number that exists in both scales is one object.** It travels with its
+   value and **changes notation while travelling** — 1000000 turns into
+   $10^6$ on its way to its new place. Never fade it out where it was while its
+   successor fades in somewhere else.
+3. **A number or tick of the old scale only** stays attached to its value and
+   fades as it crowds or leaves the axis. **One of the new scale only** fades
+   in while travelling with its value from where the old scale had it — if
+   that is beyond the edge of the axis, it enters from beyond the edge.
+4. **Finer ticks and numbers come and go with the space.** As the axis
+   stretches, finer ones fade in when the gap between them opens up; as it
+   shrinks, they fade out when they crowd.
+5. **Choose the map so that the values in view stay in view.** For a zoom,
+   interpolate the visible width geometrically (constant zoom speed). For
+   linear to logarithmic, use the Box–Cox family
+   $g_\lambda(n)=(n^\lambda-1)/\lambda$ with $\lambda$ going from 1 to 0, while
+   the visible range moves from the old interval to the new one. Straight-line
+   interpolation of positions is the wrong map: values from beyond the old
+   range then sit far off screen and race in during the last frames.
+6. **Anything that marks a range of values** — a highlighted window, a
+   shaded band — is drawn from those values, so that it stretches or shrinks
+   with the axis on its own.
+
+When the axis starts measuring **a different quantity** (a plot of $p$
+becoming a plot of $1/p$), there is no correspondence between the old numbers
+and the new ones: there the old numbers fade out and the new ones fade in.
+
+Two helpers implement this. `scripts/zoomline.py` draws a number line whose
+visible range and place on screen follow a `ValueTracker` (rules 1, 4, 5, 6).
+`scripts/rescale.py` carries a change of scale (all six rules): give it the
+map, the old and new ticks, and the old and new numbers as `{value: tex}`; a
+value present in both gets one label that morphs between its two notations.
+Two details it handles that are easy to get wrong by hand:
+`Mobject.interpolate` does not recurse into a formula's glyphs (interpolate
+every member of `family_members_with_points()`, as `Transform` does), and
+aligning a long notation with a short one pads the short one with copies of
+its own glyphs drawn on top of each other, which looks bold — make the copies
+transparent so they fade out as the morph completes.
 
 ## Pitfalls
 
