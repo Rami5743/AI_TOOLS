@@ -252,10 +252,11 @@ easy to mistake for a bug in the scene.
 
 One scene at a time, to completion. The graphic style is **Manim's defaults**,
 which are the 3Blue1Brown style: dark background, white strokes, the built-in
-palette for accents. How things move and keep time is `references/animation-rules.md`. Do not set a theme, do not import a style file, do not
-restyle what the defaults already do. `references/manim-craft.md` holds the
-idioms, the pitfalls and the rendering commands, and the rules for zooms and
-changes of scale, which the user laid down and which hold for every video.
+palette for accents. Do not set a theme, do not import a style file, do not
+restyle what the defaults already do. How things move, appear, disappear and
+keep time is `references/animation-rules.md`, the rules the user laid down for
+every video. `references/manim-craft.md` holds the idioms, the pitfalls, the
+notes on the helpers and the rendering commands.
 
 The loop, per scene:
 
