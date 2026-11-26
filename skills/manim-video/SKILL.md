@@ -195,16 +195,19 @@ of the cue times rather than beside them.
 
 | Rule | Value |
 |---|---|
-| Reading rate | 13 characters per second, spaces included |
-| Cue duration | `max(1.5 s, chars / 13)`, rounded up to 0.1 s |
-| Longest cue | 6 s — split it instead |
+| Reading rate | 9.1 characters per second, spaces included |
+| Cue duration | `max(2.1 s, chars / 9.1)`, rounded up to 0.1 s |
+| Longest cue | 8.6 s — split it instead |
 | Gap between cues | 0.15 s |
 | Lines per cue | at most 2 |
 | Characters per line | at most 42 |
 | Where to break | at a clause boundary, never inside a formula and never between a number and its unit |
 
-The rate is a default for a calm explainer. Record it at the top of `scenes.md`,
-so that recalibrating the whole video is one edit in one place. A scene gets a
+The rate is the user's: the first project began at 13 characters per second
+and the user slowed it by 30%, the shortest and longest cue growing in
+proportion. Record it at the top of `scenes.md`, so that recalibrating the
+whole video is one edit in one place (and see `references/animation-rules.md`,
+1.5, for what else a change of rate means). A scene gets a
 0.8 s silent beat before its first cue and after its last.
 
 Add nothing to the narration and drop nothing from it. A parenthesised

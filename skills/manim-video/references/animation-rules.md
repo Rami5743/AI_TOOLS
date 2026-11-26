@@ -34,6 +34,17 @@ would ask for.
 and the code both read it (`scripts/timeline_md.py`, `scripts/timing.py`), so a
 change in a cue's length moves plan and render together.
 
+**1.5 A change of narration rate retimes everything, and refits the waits.**
+(user) The animations are anchored to cues (1.4), so they move with them on
+their own. But the silent stretches that only waited for an animation to
+finish are now wrong: longer cues often cover the animation, and the wait must
+shrink or go (1.2). Recompute each such stretch as what its animation still
+needs — the latest end of an animation started before it, minus its start,
+rounded up to 0.1 s — and remove it when that is nothing. A stretch that holds
+an animation of its own (a row anchored to it, such as a sweep or a final
+fade) keeps its length. Then every scene is rendered again, and delivered
+again.
+
 ## 2. Change moves, coming and going fades
 
 **2.1 When something changes, it moves; when it appears or goes away, it
