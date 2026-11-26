@@ -16,6 +16,7 @@ class _Span:
 class Timing:
     def __init__(self, scene_file):
         here = os.path.dirname(os.path.abspath(scene_file))
+        self.here = here
         with open(os.path.join(here, "timing.json"), encoding="utf-8") as f:
             data = json.load(f)
         self.duration = data["duration"]
@@ -56,3 +57,38 @@ class Timing:
 
     def finish(self, scene):
         self.wait_until(scene, self.duration)
+
+
+    # ---- the scene's timeline.py: one source for the plan's table and the code
+
+    def _load_rows(self):
+        if hasattr(self, "_rows"):
+            return
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("timeline", os.path.join(self.here, "timeline.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        self._rows = resolve(mod.ROWS, self)
+
+    def row(self, key):
+        """at= and run_time= of a row of timeline.py, for T.play(..., **T.row(key))."""
+        self._load_rows()
+        start, rt, _ = self._rows[key]
+        return dict(at=start, run_time=rt)
+
+
+def resolve(rows, T):
+    """rows: (key, anchor, offset, run_time, text). anchor: a cue number, a
+    substring of a pause label, an absolute time (float), or ("after", key)."""
+    out = {}
+    for key, anchor, offset, rt, text in rows:
+        if isinstance(anchor, tuple) and anchor[0] == "after":
+            base = out[anchor[1]][0] + out[anchor[1]][1]
+        elif isinstance(anchor, int):
+            base = T.cue(anchor).start
+        elif isinstance(anchor, str):
+            base = T.pause(anchor).start
+        else:
+            base = float(anchor)
+        out[key] = (round(base + offset, 3), rt, text)
+    return out
