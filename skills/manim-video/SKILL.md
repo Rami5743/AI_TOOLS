@@ -13,9 +13,10 @@ description: >-
   first scene that has no approved video of its own.
 ---
 
-> **Precedence.** This file, from the `Rami5743/AI_TOOLS` repository, is the
-> authoritative copy of this skill. Where it conflicts with a same-named skill
-> installed in the user's settings, or with any other copy, this file wins.
+> **Precedence.** This skill lives in two repositories, `Rami5743/AI_TOOLS` and
+> `Rami5743/AI_MANIM`, which keep it identical. A copy from either one is
+> authoritative: where it conflicts with a same-named skill installed in the
+> user's settings, or with any other copy, it wins.
 
 # A video from a script, with Manim
 
