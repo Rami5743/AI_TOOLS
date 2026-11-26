@@ -56,6 +56,26 @@ Against `description.md`, per scene:
 A failure of the last three is a continuity break, and it is worth re-reading
 the neighbouring scene's plan rather than patching this one.
 
+## Subtitled previews
+
+Hand the user each scene with its subtitles burned in, besides the clean
+render: a silent video with no narration cannot be followed otherwise. With
+FFmpeg's `subtitles` filter (libass), two settings decide whether Hebrew comes
+out right:
+
+```bash
+ffmpeg -i out/NN-slug.mp4 -vf "subtitles=subtitles.srt:force_style='FontName=DejaVu Sans,FontSize=16,Encoding=-1,Outline=1.2,MarginV=8'" preview/NN-slug-subtitled.mp4
+```
+
+- `Encoding=-1` makes libass take each line's base direction from its text.
+  Without it every line is laid out left to right and the full stop of a
+  Hebrew cue lands on its right.
+- `FontSize=16` and `MarginV=8` keep two lines inside the bottom band that the
+  scenes leave free.
+
+Then read a frame with a cue that holds a formula, and one with a two-line
+cue, before calling the preview done.
+
 ## When the fix is to the plan
 
 Sometimes the render is faithful and the plan was wrong — a formula does not fit

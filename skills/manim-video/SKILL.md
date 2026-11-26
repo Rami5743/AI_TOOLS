@@ -242,9 +242,10 @@ Leave the loop only when the render matches `description.md` — every element
 present, in the described place, at the described time, and the last animation
 finishing with the last subtitle. Then render at final quality, and:
 
-1. commit `scene.py` and `out/NN-slug.mp4`, update `scenes.md` to `approved`,
+1. commit `scene.py`, `out/NN-slug.mp4` and a preview with the subtitles
+   burned in (`references/review-loop.md`), update `scenes.md` to `approved`,
    push;
-2. give the user the video file in chat, named, with its scene number and its
+2. give the user both videos in chat, named, with the scene number and the
    duration.
 
 Then the next scene. A scene is never left half-implemented to start another.
@@ -271,7 +272,10 @@ in chat.
 - **At every natural pause — the end of a scene in stage 3, the end of a scene
   in stage 5 — check for new instructions from the user and adopt them before
   starting the next scene.** A correction to a scene already approved is applied
-  where it lands and the scenes after it are checked for the same mistake.
+  where it lands and the scenes after it are checked for the same mistake. A
+  correction that changes the plan — a different range, a dropped curve — goes
+  into the affected `description.md` files first, back to `planned`, and the
+  scenes are rebuilt from the edited plans; the scene the run was on waits.
 - Work on the branch the session is on, and do not open a pull request unless
   asked.
 
@@ -296,3 +300,5 @@ in chat.
 | `references/environment.md` | installing the toolchain, and the smoke test |
 | `scripts/frames.py` | contact sheets and single frames out of a rendered video |
 | `scripts/assemble.py` | joining the scene videos and merging the subtitle files |
+| `scripts/timing.py` | the clock a scene plays against: animations at the absolute times of `timing.json` |
+| `scripts/zoomline.py` | a number line that really zooms — the axis stretches and ticks travel with their values |

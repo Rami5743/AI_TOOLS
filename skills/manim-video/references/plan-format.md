@@ -116,5 +116,16 @@ scene — `scripts/assemble.py` renumbers and shifts them in stage 6.
 נסמן את הכמות הזאת בפאי של איקס.
 ```
 
-A formula the narration speaks is written in the subtitle the way it is said,
-not in LaTeX. The LaTeX goes on screen, the words go in the cue.
+A formula the narration speaks is written in the subtitle as plain text —
+`p₁%(n)`, `ln(n)`, `n!` — never as LaTeX. Inside a Hebrew cue, **wrap every
+such run in a left-to-right isolate, U+2066 … U+2069**. Without it the bidi
+algorithm mirrors the parentheses and moves the `%`: "ב-p₁%(n)" was burned in
+as "ב-n)%p₁(". Do it when writing the file, not by hand.
+
+Generate the cues rather than typing the times. A good shape: one Python file
+holding each scene's narration as a list of cues (each a string, word for word
+from the script) and silent stretches `("pause", seconds, label)` where a stage
+direction needs time; a script turns it into every scene's `subtitles.srt` and
+a `timing.json` with the absolute start and end of every cue and pause, which
+the scene code then plays against (`scripts/timing.py`). Retiming the video is
+then one edit and one run.
