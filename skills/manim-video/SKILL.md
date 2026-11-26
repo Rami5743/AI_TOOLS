@@ -251,7 +251,21 @@ finishing with the last subtitle. Then render at final quality, and:
 
 Then the next scene. A scene is never left half-implemented to start another.
 
+**Every approved render is delivered, and delivery is logged.** Handing the
+user the files is part of approving a scene, not an optional extra: right
+after the push, send both videos, then record the delivery with
+`scripts/deliveries.py record <project> <scene>`. The log keeps the hash of the
+render that was sent, so a scene that is re-rendered after a correction counts
+as undelivered until it is sent again. Re-rendering several scenes is no
+reason to batch their delivery: send each as it is approved.
+
 ## Stage 6 — integration
+
+**First run `scripts/deliveries.py check <project>`, and do not integrate
+while it fails.** It lists every scene whose current render the user has not
+been sent; send those, record them, and only then go on. (The first project
+built with this skill integrated before its last scene had been delivered, and
+the user had to ask for it.)
 
 Join the approved scene videos in the order of `scenes.md`, and merge the
 subtitle files with the cumulative offsets, into `final/`. Use
@@ -303,4 +317,5 @@ in chat.
 | `scripts/assemble.py` | joining the scene videos and merging the subtitle files |
 | `scripts/timing.py` | the clock a scene plays against: animations at the absolute times of `timing.json` |
 | `scripts/zoomline.py` | a number line that really zooms — the axis stretches and ticks travel with their values |
+| `scripts/deliveries.py` | the log of renders sent to the user; `check` must pass before integration |
 | `scripts/rescale.py` | a change of scale (linear to log, any rescaling): one map for curves, ticks and numbers, numbers morphing between notations |

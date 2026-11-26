@@ -122,6 +122,14 @@ such run in a left-to-right isolate, U+2066 … U+2069**. Without it the bidi
 algorithm mirrors the parentheses and moves the `%`: "ב-p₁%(n)" was burned in
 as "ב-n)%p₁(". Do it when writing the file, not by hand.
 
+**The picture for a sentence starts with the sentence.** This is the user's
+rule: an animation begins at the start of the cue that speaks of it (the 2 is
+written while the narration asks how many times 2 appears), never in a silent
+pause after the cue. A pause is planned only where an animation outlasts its
+cue, and then it follows the cue rather than replacing it. Give the first cue
+of a scene enough time to be read with the picture that opens the scene: a
+`("say", text, seconds)` item holds a cue for at least that long.
+
 Generate the cues rather than typing the times. A good shape: one Python file
 holding each scene's narration as a list of cues (each a string, word for word
 from the script) and silent stretches `("pause", seconds, label)` where a stage

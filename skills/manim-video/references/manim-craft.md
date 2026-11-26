@@ -90,6 +90,29 @@ A line that mixes Hebrew with a formula is two mobjects, not one — a `Text` fo
 the Hebrew and a `MathTex` for the formula, arranged with `VGroup(...).arrange`.
 Putting a formula inside a Hebrew `Text` gets it reordered.
 
+## Motion for change, fades for coming and going
+
+The user's rule: **when something changes, it moves; when something appears or
+goes away, it fades.**
+
+- A formula rewritten, a label renamed, a curve replaced by another curve of
+  the same plot, a number changing notation: the old object **turns into** the
+  new one by motion — `ReplacementTransform` of each piece into the piece it
+  becomes, with an explicit mapping when the two do not match glyph for glyph.
+  1000000 turns into $10^6$; in a long factorisation becoming a product formula
+  the bases move into the single $p$, the first terms of the exponents into the
+  general term, the rest into the summation sign, the product dots into
+  $\prod$.
+- Only what has no successor fades out, and only what has no predecessor
+  fades in (`Write` for formulas, `FadeIn` for Hebrew).
+- `TransformMatchingShapes` and `TransformMatchingTex` break this rule
+  wherever their matching fails: every unmatched glyph fades. Use them only
+  when the two sides really share their pieces, and look at the frames in the
+  middle of the transition. Otherwise map the pieces by hand: print the glyph
+  order of each `MathTex` (index, centre, height) once and slice by it.
+- Many pieces converging into one is still motion, but it can clutter. Map by
+  meaning — what becomes what — rather than all into all.
+
 ## Zooms and changes of scale
 
 These rules are the user's, given after seeing drafts that broke them. They
