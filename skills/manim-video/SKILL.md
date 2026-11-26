@@ -102,9 +102,6 @@ writing any plan, and again before implementing. In short:
   present in both scales changes notation while travelling (1000000 into
   $10^6$). The map keeps the values in view in view (Box–Cox for linear to
   log). A different quantity on the axis is not a change of scale: fade.
-- **Data.** Choose the range so nothing has to be cut. Show variants one at a
-  time, with a caption naming the current one. Reference lines are thin and
-  behind the data.
 - **Formulas.** An equality on screen is exact (4.6…, not 4.6). A log's
   compound argument is in parentheses. A formula never bends to match a
   mistake in the narration: that is a question for the user.
@@ -339,7 +336,7 @@ in chat.
 
 | File | What is in it |
 |---|---|
-| `references/animation-rules.md` | **the rules** for timing, motion versus fades, zooms, changes of scale, data, formulas and layout on screen |
+| `references/animation-rules.md` | **the rules** for timing, motion versus fades, zooms, changes of scale, formulas and layout on screen |
 | `references/plan-format.md` | the exact shape of `description.md`, `subtitles.srt` and `scenes.md`, with a worked example |
 | `references/manim-craft.md` | the default style, the idioms worth using, Hebrew on screen, the pitfalls, the render commands |
 | `references/review-loop.md` | how to actually inspect a rendered video, and the checklist to inspect it against |

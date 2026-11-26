@@ -119,59 +119,38 @@ ones. Then the old numbers fade out and the new ones fade in.
 
 `scripts/rescale.py` implements 4.1–4.4.
 
-## 5. Data on screen
+## 5. Formulas on screen
 
-**5.1 Choose the range so that nothing has to be cut.** (user) If part of the
-data is meaningless or infinite (a window too small to hold a prime, a rarity
-that is infinite), start the plot where the data is meaningful rather than
-plotting it and clipping. In the PNT video the window slid from $10^4$, where
-every 1% window holds a prime, rather than from 1.
-
-**5.2 Show variants one at a time.** (user) When the same plot is shown for
-several parameters (window sizes of 1%, 5%, 20%), erase the previous curve
-before drawing the next one, and name the current parameter on screen with a
-caption ("חלון של 5%").
-
-**5.3 A reference line is thin and behind the data.** (user) A line drawn for
-comparison ($\ln n$) is thinner than the data it is compared with and sits
-behind it, so that data lying on it can still be seen.
-
-**5.4 Raw data, honestly.** (review) Plot the data as computed, without
-smoothing. Where it is noisy, the noise is part of the point (small $n$, poor
-statistics).
-
-## 6. Formulas on screen
-
-**6.1 What is written as an equality is exact.** (user) A truncated decimal in an
+**5.1 What is written as an equality is exact.** (user) A truncated decimal in an
 equality carries its dots: $\ln n-\ln100=\ln n-4.6\ldots$. Otherwise the
 equality before it is false. Use $\approx$ where only an approximation is
 meant.
 
-**6.2 The argument of a log taken on screen is in parentheses** when it is more
+**5.2 The argument of a log taken on screen is in parentheses** when it is more
 than one symbol. (user) Write $\ln(n!)$ and $\ln\big(\prod\cdots\big)$, not
 $\ln n!$. A single-letter argument may stay bare: $\ln p$.
 
-**6.3 A formula on screen agrees with the narration.** (review) When the
+**5.3 A formula on screen agrees with the narration.** (review) When the
 narration and the formula say different things (which of two series is $a$
 times the other), the formula is not changed to match a mistake. The
 discrepancy goes to the user as a question, and the narration is fixed by
 them.
 
-## 7. Layout and text
+## 6. Layout and text
 
-**7.1 Keep the bottom band free.** (review) Burned-in subtitles take the band
+**6.1 Keep the bottom band free.** (review) Burned-in subtitles take the band
 below about $y=-2.9$, two lines of them. Plots, labels and timelines stay above
 it.
 
-**7.2 Nothing touches.** (review) Labels, formulas and portraits must not overlap
+**6.2 Nothing touches.** (review) Labels, formulas and portraits must not overlap
 or touch, whether in the plan's positions or mid-animation. When two things
 compete for a place, move the one that matters less. Do not shrink both.
 
-**7.3 Hebrew on screen is `MarkupText`, and it fades in.** (review) A single
+**6.3 Hebrew on screen is `MarkupText`, and it fades in.** (review) A single
 Hebrew word given to `Text` renders empty. `Write` draws Hebrew from its last
 letter. A line that mixes Hebrew with a formula is built from separate objects,
 arranged so that it reads right to left.
 
-**7.4 Highlights do not distort.** (review) Highlight a picture with
+**6.4 Highlights do not distort.** (review) Highlight a picture with
 `Circumscribe`, since `Indicate` tints it. Flash a line with
 `Indicate(..., scale_factor=1)`, since a scaled line overruns its axes.
