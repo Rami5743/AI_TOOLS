@@ -122,13 +122,20 @@ such run in a left-to-right isolate, U+2066 … U+2069**. Without it the bidi
 algorithm mirrors the parentheses and moves the `%`: "ב-p₁%(n)" was burned in
 as "ב-n)%p₁(". Do it when writing the file, not by hand.
 
-**The picture for a sentence starts with the sentence.** This is the user's
-rule: an animation begins at the start of the cue that speaks of it (the 2 is
-written while the narration asks how many times 2 appears), never in a silent
-pause after the cue. A pause is planned only where an animation outlasts its
-cue, and then it follows the cue rather than replacing it. Give the first cue
-of a scene enough time to be read with the picture that opens the scene: a
+**Timing against the narration follows `references/animation-rules.md`,
+section 1:** an animation starts with its cue, silence only where an
+animation outlasts its cue, and the first cue of a scene is held longer — a
 `("say", text, seconds)` item holds a cue for at least that long.
+
+**One source for the plan's times and the code's.** Give every scene a
+`timeline.py` beside `description.md`: a list of rows
+`(key, anchor, offset, run_time, what)`, where the anchor is a cue number, a
+substring of a pause label, an absolute time or `("after", key)`.
+`scripts/timeline_md.py`, run from the project directory, writes the Timeline
+table of `description.md` from it, and the scene code takes every time from
+it — `T.play(self, anim, **T.row("key"))` (`scripts/timing.py`). A plan
+edited by hand drifts from the render the first time a cue changes length.
+Generated from the same rows, it cannot.
 
 Generate the cues rather than typing the times. A good shape: one Python file
 holding each scene's narration as a list of cues (each a string, word for word

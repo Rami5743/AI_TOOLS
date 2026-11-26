@@ -90,78 +90,38 @@ A line that mixes Hebrew with a formula is two mobjects, not one — a `Text` fo
 the Hebrew and a `MathTex` for the formula, arranged with `VGroup(...).arrange`.
 Putting a formula inside a Hebrew `Text` gets it reordered.
 
-## Motion for change, fades for coming and going
+## The animation rules
 
-The user's rule: **when something changes, it moves; when something appears or
-goes away, it fades.**
+How things move, appear, disappear and keep time — zooms, changes of scale,
+motion versus fades, timing against the narration — is in
+`references/animation-rules.md`, the rulebook. Below are only the
+implementation notes for the helpers that carry those rules out.
 
-- A formula rewritten, a label renamed, a curve replaced by another curve of
-  the same plot, a number changing notation: the old object **turns into** the
-  new one by motion — `ReplacementTransform` of each piece into the piece it
-  becomes, with an explicit mapping when the two do not match glyph for glyph.
-  1000000 turns into $10^6$; in a long factorisation becoming a product formula
-  the bases move into the single $p$, the first terms of the exponents into the
-  general term, the rest into the summation sign, the product dots into
-  $\prod$.
-- Only what has no successor fades out, and only what has no predecessor
-  fades in (`Write` for formulas, `FadeIn` for Hebrew).
-- `TransformMatchingShapes` and `TransformMatchingTex` break this rule
-  wherever their matching fails: every unmatched glyph fades. Use them only
-  when the two sides really share their pieces, and look at the frames in the
-  middle of the transition. Otherwise map the pieces by hand: print the glyph
-  order of each `MathTex` (index, centre, height) once and slice by it.
-- Many pieces converging into one is still motion, but it can clutter. Map by
-  meaning — what becomes what — rather than all into all.
+## Implementing the rules
 
-## Zooms and changes of scale
-
-These rules are the user's, given after seeing drafts that broke them. They
-hold for every change in how an axis maps values to positions: a zoom in or
-out, a pan, a switch from linear to logarithmic.
-
-1. **Everything is attached to a value.** Every tick, every number, every
-   point of every curve belongs to a value $n$, and during the change it moves
-   to where the new scale puts $n$ — continuously, and all of them by **one
-   and the same map**. Nothing is morphed from one picture into another, and
-   nothing is cross-faded between two static layouts: a coarse number line
-   transformed into a fine one reads as a window growing over a fixed axis.
-2. **A number that exists in both scales is one object.** It travels with its
-   value and **changes notation while travelling** — 1000000 turns into
-   $10^6$ on its way to its new place. Never fade it out where it was while its
-   successor fades in somewhere else.
-3. **A number or tick of the old scale only** stays attached to its value and
-   fades as it crowds or leaves the axis. **One of the new scale only** fades
-   in while travelling with its value from where the old scale had it — if
-   that is beyond the edge of the axis, it enters from beyond the edge.
-4. **Finer ticks and numbers come and go with the space.** As the axis
-   stretches, finer ones fade in when the gap between them opens up; as it
-   shrinks, they fade out when they crowd.
-5. **Choose the map so that the values in view stay in view.** For a zoom,
-   interpolate the visible width geometrically (constant zoom speed). For
-   linear to logarithmic, use the Box–Cox family
-   $g_\lambda(n)=(n^\lambda-1)/\lambda$ with $\lambda$ going from 1 to 0, while
-   the visible range moves from the old interval to the new one. Straight-line
-   interpolation of positions is the wrong map: values from beyond the old
-   range then sit far off screen and race in during the last frames.
-6. **Anything that marks a range of values** — a highlighted window, a
-   shaded band — is drawn from those values, so that it stretches or shrinks
-   with the axis on its own.
-
-When the axis starts measuring **a different quantity** (a plot of $p$
-becoming a plot of $1/p$), there is no correspondence between the old numbers
-and the new ones: there the old numbers fade out and the new ones fade in.
-
-Two helpers implement this. `scripts/zoomline.py` draws a number line whose
-visible range and place on screen follow a `ValueTracker` (rules 1, 4, 5, 6).
-`scripts/rescale.py` carries a change of scale (all six rules): give it the
-map, the old and new ticks, and the old and new numbers as `{value: tex}`; a
-value present in both gets one label that morphs between its two notations.
-Two details it handles that are easy to get wrong by hand:
-`Mobject.interpolate` does not recurse into a formula's glyphs (interpolate
-every member of `family_members_with_points()`, as `Transform` does), and
-aligning a long notation with a short one pads the short one with copies of
-its own glyphs drawn on top of each other, which looks bold — make the copies
-transparent so they fade out as the morph completes.
+- **Zooms**: `scripts/zoomline.py` draws a number line whose visible range and
+  place on screen follow a `ValueTracker` `alpha`: give it
+  `frame(alpha) -> (lo, hi, x0, x1, y)`, the tick steps, and the candidate
+  numbers as `{value: (tex, level)}`. A number of level $L$ is visible when $L$
+  values span enough screen. Candidates far from what is ever in view can be
+  left out: a level-$L$ number is only visible while about $15L$ is in view.
+- **Changes of scale**: `scripts/rescale.py` takes the map `xmap(n, t)`, the
+  old and new ticks, and the old and new numbers as `{value: tex}`. A value
+  present in both gets one label that morphs between its two notations, and
+  `lin_to_log_map` builds the Box–Cox map. Two traps it handles:
+  `Mobject.interpolate` does not recurse into a formula's glyphs (interpolate
+  every member of `family_members_with_points()`, as `Transform` does), and
+  aligning a long notation with a short one pads the short one with copies of
+  its own glyphs drawn on top of each other, which looks bold — make the copies
+  transparent so that they fade out as the morph completes.
+- **Mapping pieces of formulas**: print the glyph order of each `MathTex` once
+  (index, centre, height) and slice by it. A `\frac` is numerator, bar,
+  denominator. A big `\left|` is several glyphs stacked. Assert the glyph
+  count in the code, so a changed formula fails loudly rather than
+  mis-mapping.
+- **Motion when the data changes**: `ReplacementTransform` between two
+  polylines works point by point even when their point counts differ. Use it
+  when a plot's curve becomes another (a 20% curve going back to 1%).
 
 ## Pitfalls
 

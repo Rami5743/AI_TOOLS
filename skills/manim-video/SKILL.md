@@ -83,6 +83,34 @@ lexical order is the order of the video. A slug is two or three words, lowercase
 and hyphenated, in English even when the script is in Hebrew — it is a path, not
 a title.
 
+## The animation rules
+
+`references/animation-rules.md` is the rulebook for how things move, appear,
+disappear and keep time. Most of it was laid down by the user. Read it before
+writing any plan, and again before implementing. In short:
+
+- **Time.** An animation starts with the cue that speaks of it. Silence only
+  where an animation outlasts its cue. The first cue of a scene is held about
+  3 s. One `timeline.py` per scene feeds both the plan and the code.
+- **Change moves, coming and going fades.** What changes turns into what it
+  becomes, piece by piece and by meaning: formulas, labels, captions,
+  curves. Only what appears fades in, and only what goes away fades out.
+- **Zooms.** The axis stretches, ticks and numbers travel with their values,
+  finer ones fade in as space opens and out as they crowd, the width changes
+  geometrically, and the zoom goes all the way to the scale that is needed.
+- **Changes of scale.** One map moves every point, tick and number. A number
+  present in both scales changes notation while travelling (1000000 into
+  $10^6$). The map keeps the values in view in view (Box–Cox for linear to
+  log). A different quantity on the axis is not a change of scale: fade.
+- **Data.** Choose the range so nothing has to be cut. Show variants one at a
+  time, with a caption naming the current one. Reference lines are thin and
+  behind the data.
+- **Formulas.** An equality on screen is exact (4.6…, not 4.6). A log's
+  compound argument is in parentheses. A formula never bends to match a
+  mistake in the narration: that is a question for the user.
+- **Layout.** Keep the subtitle band free, nothing touches, Hebrew is
+  `MarkupText` and fades in, and highlights do not distort.
+
 ## Stage 1 — the script arrives
 
 Save it under `script/` **unchanged**, in the format it arrived in, and commit
@@ -129,7 +157,8 @@ unless it is a deliberate beat.
 ### 3b. Write the animation plan for each scene
 
 `description.md`, in the format of `references/plan-format.md`. It is detailed
-enough that the Python is transcription rather than invention:
+enough that the Python is transcription rather than invention, and it obeys
+`references/animation-rules.md`:
 
 - every object on screen, with its position, scale and colour;
 - every formula **written out in the exact LaTeX that will be rendered**, not
@@ -223,7 +252,7 @@ easy to mistake for a bug in the scene.
 
 One scene at a time, to completion. The graphic style is **Manim's defaults**,
 which are the 3Blue1Brown style: dark background, white strokes, the built-in
-palette for accents. Do not set a theme, do not import a style file, do not
+palette for accents. How things move and keep time is `references/animation-rules.md`. Do not set a theme, do not import a style file, do not
 restyle what the defaults already do. `references/manim-craft.md` holds the
 idioms, the pitfalls and the rendering commands, and the rules for zooms and
 changes of scale, which the user laid down and which hold for every video.
@@ -309,13 +338,15 @@ in chat.
 
 | File | What is in it |
 |---|---|
+| `references/animation-rules.md` | **the rules** for timing, motion versus fades, zooms, changes of scale, data, formulas and layout on screen |
 | `references/plan-format.md` | the exact shape of `description.md`, `subtitles.srt` and `scenes.md`, with a worked example |
 | `references/manim-craft.md` | the default style, the idioms worth using, Hebrew on screen, the pitfalls, the render commands |
 | `references/review-loop.md` | how to actually inspect a rendered video, and the checklist to inspect it against |
 | `references/environment.md` | installing the toolchain, and the smoke test |
 | `scripts/frames.py` | contact sheets and single frames out of a rendered video |
 | `scripts/assemble.py` | joining the scene videos and merging the subtitle files |
-| `scripts/timing.py` | the clock a scene plays against: animations at the absolute times of `timing.json` |
+| `scripts/timing.py` | the clock a scene plays against: animations at the absolute times of `timing.json`, or at the rows of the scene's `timeline.py` (`T.row`) |
+| `scripts/timeline_md.py` | writes a scene's Timeline table in `description.md` from its `timeline.py` |
 | `scripts/zoomline.py` | a number line that really zooms — the axis stretches and ticks travel with their values |
 | `scripts/deliveries.py` | the log of renders sent to the user; `check` must pass before integration |
 | `scripts/rescale.py` | a change of scale (linear to log, any rescaling): one map for curves, ticks and numbers, numbers morphing between notations |
