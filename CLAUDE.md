@@ -20,8 +20,7 @@ skills/
     SKILL.md         # required: YAML frontmatter + body
     ...              # optional: references/, scripts/, assets/
 .github/
-  workflows/sync-manim-video.yml   # mirrors skills/manim-video with AI_MANIM
-  scripts/sync_manim.py
+  scripts/sync_manim.py   # keeps skills/manim-video identical with AI_MANIM
 sources/             # the owner's library of references, used by find-citation
   sources.bib        # every reference of the owner's projects, one entry each
   pdf/               # PDFs of references, one copy each, named <key>_...
@@ -140,40 +139,38 @@ passing, and bump the version as for a skill.
 ## The mirrored skill: manim-video
 
 `skills/manim-video/` exists, identical, in two repositories: this one and
-`Rami5743/AI_MANIM`, a plugin holding that skill alone. Either copy may be
-edited, from any session. Keeping them identical is the job of
-`.github/scripts/sync_manim.py`, which the workflow
-`.github/workflows/sync-manim-video.yml` runs after every push to `main` that
-touches the skill, in either repository:
+`Rami5743/AI_MANIM`, a plugin holding that skill alone, with a page about
+it. Either copy may be edited, from any session.
+
+**Rule: every change to `skills/manim-video/` is synced to the other
+repository in the same session, before the work is reported done.** Nothing
+does it automatically. Do steps 1–7 above as for any skill, then:
+
+```bash
+python3 .github/scripts/sync_manim.py             # sync, and push both
+python3 .github/scripts/sync_manim.py --check     # must print "in sync"
+```
+
+The script uses the session's own git access. If this session cannot push to
+`Rami5743/AI_MANIM`, attach it (in a cloud session, with the `add_repo`
+tool); if that is refused, tell the user the copies now differ, and why.
+
+What the script does:
 
 - if only one copy changed since they last agreed, it is copied to the other;
 - if both changed, their edits are merged three ways, and the merge goes to
   both;
-- if both changed the same lines, nothing changes and the run fails (GitHub
-  e-mails the owner). Then merge by hand in either copy and push.
+- if both changed the same lines, nothing changes and it exits with an error.
+  Show the conflict to the user; merge by hand in either copy, push, and run
+  it again.
 
-Each commit the sync makes bumps the patch version of the plugin it commits
-to, as step 4 above requires.
+Each commit it makes bumps the patch version of the plugin it commits to, as
+step 4 above requires. Never edit the other repository's copy by hand to help
+the sync, and never copy a whole directory over the other one: that drops
+whatever was edited there since the last sync.
 
-**When you edit manim-video**, do steps 1–7 above as for any skill, and then,
-if this session can push to `Rami5743/AI_MANIM` too, sync at once instead of
-waiting for the workflow, and check that it took:
-
-```bash
-python3 .github/scripts/sync_manim.py
-python3 .github/scripts/sync_manim.py --check     # must print "in sync"
-```
-
-A conflict is reported, not resolved: show it to the user. Never edit the
-other repository's copy by hand to help the sync, and never copy a whole
-directory over the other one: that drops whatever was edited there since the
-last sync.
-
-The two sync files are the same in both repositories but are **not** carried
-by the sync: a change to them is made by hand in both. The workflow needs the
-repository secret `SYNC_TOKEN` in both repositories: a fine-grained personal
-access token with *Contents: Read and write* on both. Without it the workflow
-fails at its first step and says so.
+`sync_manim.py` is the same file in both repositories but is **not** carried
+by the sync: a change to it is made by hand in both.
 
 ## Removing or renaming a skill
 
@@ -187,7 +184,7 @@ they must stay equal. Bump the version, re-run the three validations.
 - Never add a second plugin manifest. This repo is one plugin; new capability
   is a new skill under `skills/`, not a new plugin.
 - Do not commit anything that is not part of a skill, the hooks module, a
-  manifest, the `sources/` library, the manim-video sync (`.github/`), or
-  `.gitignore`.
+  manifest, the `sources/` library, the manim-video sync
+  (`.github/scripts/sync_manim.py`), or `.gitignore`.
 - One hooks module, named by `hooks/hooks.json`. New always-on behaviour is a
   hook added inside `register.ts`, not a second module.
