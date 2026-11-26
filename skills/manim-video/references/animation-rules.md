@@ -57,8 +57,8 @@ silently. Use them only when the two sides really share their pieces, and look
 at the frames in the middle of the transition.
 
 **2.4 A label changes with its object.** (user) When the curve on screen changes
-from 5% to 20%, its label `r_{5\%}(n)` and the caption "חלון של 5%" turn into
-the new ones by `Transform`. They are not faded out and replaced.
+from 5% to 20%, its label `r_{5\%}(n)` turns into `r_{20\%}(n)` by `Transform`.
+It is not faded out and replaced.
 
 ## 3. Zooms
 
