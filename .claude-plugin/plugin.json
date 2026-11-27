@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "ai-tools",
-  "version": "0.39.0",
+  "version": "0.40.0",
   "description": "Skills for working on mathematical papers in LaTeX \u2014 auditing a draft's strategy, auditing and filling proofs, running the correctness audit from a clean copy of the source, finding citations in the literature, repairing display formulas, writing the roadmap of its sections, marking notation for an index and linking it to its definition, auditing notation for clashes and double definitions, proofreading, resolving the `??` reference placeholders, keeping the shared style file level across papers, and running the whole finishing pass \u2014 and for writing about them in chat. It also builds an animated explainer video from a narration script with Manim.",
   "author": {
     "name": "Avraham Aizenbud"
