@@ -173,10 +173,10 @@ whatever was edited there since the last sync.
 by the sync: a change to it is made by hand in both.
 
 `Rami5743/AI_MANIM` also holds the skill's public page (`index.html`, in
-Hebrew and English): what the skill does, how to install and use it, how to
-write a script, and a ready prompt. A change to the skill that changes any of
-those (the script format, the install steps, the stages, the reading rate) is
-a change to that page too, in the same session.
+Hebrew and English): what the skill does and needs, how to write a script, and
+a ready prompt. A change to the skill that changes any of those (the script
+format, where it runs, how to get it) is a change to that page too, in the
+same session.
 
 ## Removing or renaming a skill
 
