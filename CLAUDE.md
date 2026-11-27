@@ -20,7 +20,7 @@ skills/
     SKILL.md         # required: YAML frontmatter + body
     ...              # optional: references/, scripts/, assets/
 .github/
-  scripts/sync_manim.py   # keeps skills/manim-video identical with AI_MANIM
+  scripts/sync_manim.py   # keeps skills/manim-video and skills/hebrew-tts identical with AI_MANIM
 sources/             # the owner's library of references, used by find-citation
   sources.bib        # every reference of the owner's projects, one entry each
   pdf/               # PDFs of references, one copy each, named <key>_...
@@ -136,14 +136,16 @@ Everything else is a skill under `skills/`. When in doubt, write the skill.
 Edit the section text in `hooks/register.ts`, keep `hooks/register.test.ts`
 passing, and bump the version as for a skill.
 
-## The mirrored skill: manim-video
+## The mirrored skills: manim-video and hebrew-tts
 
-`skills/manim-video/` exists, identical, in two repositories: this one and
-`Rami5743/AI_MANIM`, a plugin holding that skill alone, with a page about
-it. Either copy may be edited, from any session.
+`skills/manim-video/` and `skills/hebrew-tts/` (the spoken Hebrew narration of
+such a video) exist, identical, in two repositories: this one and
+`Rami5743/AI_MANIM`, a plugin holding those two skills, with a page about
+manim-video. Either copy may be edited, from any session.
 
-**Rule: every change to `skills/manim-video/` is synced to the other
-repository in the same session, before the work is reported done.** Nothing
+**Rule: every change to `skills/manim-video/` or `skills/hebrew-tts/` is
+synced to the other repository in the same session, before the work is
+reported done.** Nothing
 does it automatically. Do steps 1–7 above as for any skill, then:
 
 ```bash
