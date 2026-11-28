@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Marketplace exposing the AI_TOOLS skills as a single Claude Code plugin.",
-    "version": "0.44.2"
+    "version": "0.45.4"
   },
   "plugins": [
     {
       "name": "ai-tools",
       "source": "./",
-      "description": "Skills for working on mathematical papers in LaTeX \u2014 auditing a draft's strategy, auditing and filling proofs, running the correctness audit from a clean copy of the source, finding citations in the literature, repairing display formulas, writing the roadmap of its sections, marking notation for an index, auditing notation for clashes and double definitions, proofreading, resolving the `??` reference placeholders, keeping the shared style file level across papers, and running the whole finishing pass \u2014 and for writing about them in chat. It also builds an animated explainer video from a narration script with Manim, and makes a speech engine read a Hebrew narration right."
+      "description": "Skills for working on mathematical papers in LaTeX \u2014 auditing a draft's strategy, auditing and filling proofs, running the correctness audit from a clean copy of the source, finding citations in the literature, repairing display formulas, writing the roadmap of its sections, marking notation for an index, auditing notation for clashes and double definitions, proofreading, resolving the `??` reference placeholders, keeping the shared style file level across papers, and running the whole finishing pass \u2014 and for writing about them in chat. It also builds an animated explainer video from a narration script with Manim, makes a speech engine read a Hebrew narration right, and makes a web page Hebrew and English with a flag switch."
     }
   ]
 }
