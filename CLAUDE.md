@@ -21,6 +21,9 @@ skills/
     ...              # optional: references/, scripts/, assets/
 .github/
   scripts/sync_manim.py   # keeps skills/manim-video and skills/hebrew-tts identical with AI_MANIM
+  scripts/check_readme_skills.py   # README.md lists every skill exactly once
+  workflows/readme-skills.yml      # runs that check on every push
+README.md            # for people browsing the repo: one row per skill
 sources/             # the owner's library of references, used by find-citation
   sources.bib        # every reference of the owner's projects, one entry each
   pdf/               # PDFs of references, one copy each, named <key>_...
@@ -62,11 +65,16 @@ alone — no manifest field names it.
    `SKILL.md` is loaded when the skill fires; the frontmatter `description` is
    loaded in *every* session, so keep it to what is needed to trigger.
 
-4. Bump `version` in `.claude-plugin/plugin.json` (and the mirrored
+4. Add the skill's row to the Skills table in `README.md`, in the group it
+   belongs to: the name in backticks, then one sentence saying what it does.
+   The table is the only catalog a person browsing the repository sees, and a
+   partial one misleads, because it reads as complete.
+
+5. Bump `version` in `.claude-plugin/plugin.json` (and the mirrored
    `metadata.version` in `.claude-plugin/marketplace.json`). Consumers pull by
    git ref, so an unbumped version makes updates invisible.
 
-5. Validate — all three of these must pass:
+6. Validate — all three of these must pass:
 
    ```bash
    claude plugin validate .                            # marketplace manifest
@@ -97,7 +105,14 @@ alone — no manifest field names it.
    claude plugin test .
    ```
 
-6. Check the inventory and the token cost the new skill adds to every session:
+   Then check the README table; this must print that `README.md` lists every
+   skill:
+
+   ```bash
+   python3 .github/scripts/check_readme_skills.py
+   ```
+
+7. Check the inventory and the token cost the new skill adds to every session:
 
    ```bash
    claude plugin marketplace add ./
@@ -107,7 +122,7 @@ alone — no manifest field names it.
    claude plugin marketplace remove ai-tools
    ```
 
-7. Commit and push to `main`. Consuming repos pick the skill up on their next
+8. Commit and push to `main`. Consuming repos pick the skill up on their next
    session; nothing else has to be released.
 
    Work directly on `main`, also when the session was started with a feature
@@ -146,7 +161,7 @@ manim-video. Either copy may be edited, from any session.
 **Rule: every change to `skills/manim-video/` or `skills/hebrew-tts/` is
 synced to the other repository in the same session, before the work is
 reported done.** Nothing
-does it automatically. Do steps 1–7 above as for any skill, then:
+does it automatically. Do steps 1–8 above as for any skill, then:
 
 ```bash
 python3 .github/scripts/sync_manim.py             # sync, and push both
@@ -167,7 +182,7 @@ What the script does:
   it again.
 
 Each commit it makes bumps the patch version of the plugin it commits to, as
-step 4 above requires. Never edit the other repository's copy by hand to help
+step 5 above requires. Never edit the other repository's copy by hand to help
 the sync, and never copy a whole directory over the other one: that drops
 whatever was edited there since the last sync.
 
@@ -180,10 +195,16 @@ a ready prompt. A change to the skill that changes any of those (the script
 format, where it runs, how to get it) is a change to that page too, in the
 same session.
 
+## Changing what a skill does
+
+When an edit changes what a skill is for (its `description`, not just its
+wording), rewrite its row in `README.md` to match, in the same commit.
+
 ## Removing or renaming a skill
 
-Delete or rename the directory *and* the `name` in its frontmatter together —
-they must stay equal. Bump the version, re-run the three validations.
+Delete or rename the directory, the `name` in its frontmatter *and* its row in
+`README.md` together — the three must stay equal. Bump the version, re-run the
+three validations and the README check.
 
 ## Rules
 
@@ -191,8 +212,15 @@ they must stay equal. Bump the version, re-run the three validations.
 - `name` in the frontmatter == the directory name, always.
 - Never add a second plugin manifest. This repo is one plugin; new capability
   is a new skill under `skills/`, not a new plugin.
+- Every skill has exactly one row in the Skills table of `README.md`, and
+  every row there names a skill. `.github/scripts/check_readme_skills.py`
+  checks it; run it before every commit that touches `skills/`. The workflow
+  `.github/workflows/readme-skills.yml` runs it again on every push, so a
+  missed row shows as a failed check on GitHub.
 - Do not commit anything that is not part of a skill, the hooks module, a
   manifest, the `sources/` library, the manim-video sync
-  (`.github/scripts/sync_manim.py`), or `.gitignore`.
+  (`.github/scripts/sync_manim.py`), the README check
+  (`.github/scripts/check_readme_skills.py` and
+  `.github/workflows/readme-skills.yml`), `README.md`, or `.gitignore`.
 - One hooks module, named by `hooks/hooks.json`. New always-on behaviour is a
   hook added inside `register.ts`, not a second module.
