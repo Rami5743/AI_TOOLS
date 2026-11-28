@@ -35,6 +35,8 @@ description: >-
   bare address is always Hebrew.
 - The English is American English, because the flag is American: see
   below.
+- Each version is in one language, as far as that goes without forcing it:
+  see "One language per version" below.
 - Only one language is visible at a time. The whole page turns: `lang` and
   `dir` on `<html>`, the title, the alignment, the order of a flex row.
 - Without JavaScript the page is Hebrew and complete.
@@ -68,7 +70,8 @@ languages.
 
 **What is written once.** Anything that is the same in both languages stays
 single: code, file and repository names, numbers, a proper name with no
-Hebrew form, an image. An attribute cannot be hidden the way an element is, so
+Hebrew form, an image. Mark each such element `translate="no"`, as described
+under "One language per version". An attribute cannot be hidden the way an element is, so
 an image's `alt` is written once, in Hebrew.
 
 **The title.** Put both on `<html>`: `data-title-he="…"` and
@@ -111,6 +114,33 @@ not assume either.
   sits at the left in Hebrew and at the right in English, the inline end of
   each.
 
+## One language per version
+
+The guiding rule: **each version of the page is monolingual as far as
+possible, and nothing is translated by force.**
+
+- In the Hebrew version every name, heading, label and caption is Hebrew
+  wherever Hebrew has a natural way to say it: a page called "Prince of
+  Persia, Reconstructed" is `הנסיך הפרסי, משוחזר`, "Stack Machine" is
+  `מכונת מחסנית`, "GitHub page" is `דף הגיטהב`.
+- What has no natural Hebrew form stays as it is: the name of a program or a
+  library (`Manim`), a product or game known only by its English name, code,
+  file names, repository names, commands. Do not coin a Hebrew word for it,
+  and do not transliterate a name nobody writes in Hebrew letters (the
+  `hebrew-terminology` skill decides the borderline cases).
+- The same holds the other way: no Hebrew in the English version except the
+  `עברית` on its own button.
+- Every Latin-script run left in the Hebrew version, and every Hebrew run
+  left in the English one, sits in an element marked `translate="no"`. That
+  attribute is the record that the word was kept on purpose; the check below
+  fails on any foreign-script text that is not so marked. Code elements
+  (`code`, `kbd`, `samp`) and the language switch count as marked.
+
+```html
+<span class="name"><span data-l="he">סקיל ליצירת סרטוני הסבר עם <span translate="no">Manim</span></span><span data-l="en" lang="en-US">A skill for making explainer videos with Manim</span></span>
+<span class="repo" translate="no">AI_MANIM</span>
+```
+
 ## Writing the two texts
 
 Each text is written in its own language, not translated word for word.
@@ -144,7 +174,8 @@ node skills/bilingual-page/scripts/check_bilingual.js path/to/index.html
 It loads the page bare, with `?lang=en` and with `#en`, clicks both flags, and
 checks: the language and direction of each address, and that English is
 marked `en-US`; that each button shows the name of its language; that every
-Hebrew text has an English twin; that nothing of the other language is visible; that the
+Hebrew text has an English twin; that no Latin-script text shows in the
+Hebrew version, and no Hebrew in the English one, outside `translate="no"`; that nothing of the other language is visible; that the
 title changes; that the flags switch in place and rewrite the address; that
 `aria-pressed` follows; that neither language scrolls sideways at phone width;
 and that no script error was thrown. Then take one screenshot of each language

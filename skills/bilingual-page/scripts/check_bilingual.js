@@ -37,7 +37,22 @@ async function state(page) {
       leak,
       overflow: root.scrollWidth > root.clientWidth,
       search: location.search,
+      foreign: foreignText(root.lang),
     };
+    // Visible text in the other script that is not marked as kept on purpose.
+    function foreignText(lang) {
+      const re = lang === "he" ? /[A-Za-z]{2,}/ : /[\u0590-\u05FF]/;
+      const kept = '[translate="no"], code, kbd, samp, script, style, .lang-switch';
+      const out = [];
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        const el = n.parentElement;
+        if (!el || el.closest(kept) || !re.test(n.nodeValue)) continue;
+        if (el.getClientRects().length === 0) continue;
+        out.push(n.nodeValue.trim().slice(0, 50));
+      }
+      return out;
+    }
   });
 }
 
@@ -52,12 +67,14 @@ async function state(page) {
   check(he.lang === "he" && he.dir === "rtl", "bare address is Hebrew, right to left", `${he.lang}/${he.dir}`);
   check(he.he > 0 && he.he === he.en, "every Hebrew text has an English twin", `he=${he.he} en=${he.en}`);
   check(he.leak.length === 0, "no English visible in Hebrew", he.leak.join(" | "));
+  check(he.foreign.length === 0, "no Latin-script text in the Hebrew version outside translate=\"no\"", he.foreign.join(" | "));
   const heTitle = he.title;
 
   await page.goto(withQuery("?lang=en"));
   const en = await state(page);
   check(en.lang === "en-US" && en.dir === "ltr", "?lang=en is American English (en-US), left to right", `${en.lang}/${en.dir}`);
   check(en.leak.length === 0, "no Hebrew visible in English", en.leak.join(" | "));
+  check(en.foreign.length === 0, "no Hebrew text in the English version outside translate=\"no\"", en.foreign.join(" | "));
   check(en.title !== heTitle, "the title changes with the language", `"${heTitle}" / "${en.title}"`);
 
   await page.goto(withHash("#en"));
