@@ -135,6 +135,11 @@ possible, and nothing is translated by force.**
   attribute is the record that the word was kept on purpose; the check below
   fails on any foreign-script text that is not so marked. Code elements
   (`code`, `kbd`, `samp`) and the language switch count as marked.
+- Mark each foreign word separately, not a run of them: in "ק, ו, פ and ט"
+  each letter is its own element, so the English `and` is not tagged as
+  Hebrew. The stylesheet isolates every `translate="no"` element, which keeps
+  the commas between them in reading order; without it the list comes out
+  reversed.
 
 ```html
 <span class="name"><span data-l="he">סקיל ליצירת סרטוני הסבר עם <span translate="no">Manim</span></span><span data-l="en" lang="en-US">A skill for making explainer videos with Manim</span></span>

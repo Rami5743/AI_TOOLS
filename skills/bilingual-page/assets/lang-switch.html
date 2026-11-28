@@ -76,6 +76,10 @@
   html[lang="he"] [data-l="en"],
   html[lang|="en"] [data-l="he"] { display: none !important; }
 
+  /* Text kept in the other script is isolated, so the commas and spaces
+     around it keep their places: "ק, ו, פ and ט" stays in that order. */
+  [translate="no"] { unicode-bidi: isolate; }
+
   .lang-switch { display: flex; gap: 6px; }
   .lang-switch a {
     display: inline-flex; align-items: center; gap: 6px;
