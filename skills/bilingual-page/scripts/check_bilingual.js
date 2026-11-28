@@ -56,22 +56,25 @@ async function state(page) {
 
   await page.goto(withQuery("?lang=en"));
   const en = await state(page);
-  check(en.lang === "en" && en.dir === "ltr", "?lang=en is English, left to right", `${en.lang}/${en.dir}`);
+  check(en.lang === "en-US" && en.dir === "ltr", "?lang=en is American English (en-US), left to right", `${en.lang}/${en.dir}`);
   check(en.leak.length === 0, "no Hebrew visible in English", en.leak.join(" | "));
   check(en.title !== heTitle, "the title changes with the language", `"${heTitle}" / "${en.title}"`);
 
   await page.goto(withHash("#en"));
   const hash = await state(page);
-  check(hash.lang === "en", "#en is accepted as English", hash.lang);
+  check(hash.lang === "en-US", "#en is accepted as English", hash.lang);
 
   await page.goto(base);
   await page.evaluate(() => { window.__noReload = true; });
   const enFlag = page.locator('[data-set-lang="en"]').first();
   check(await enFlag.count() > 0, "there is an English switch");
+  const names = await page.evaluate(() =>
+    ["he", "en"].map((l) => { const b = document.querySelector(`[data-set-lang="${l}"]`); return b ? b.innerText.trim() : ""; }));
+  check(names[0] === "עברית" && names[1] === "English", "each button names its language in that language", names.join(" / "));
   await enFlag.click();
   let s = await state(page);
   const kept = await page.evaluate(() => window.__noReload === true);
-  check(s.lang === "en" && s.search === "?lang=en" && kept,
+  check(s.lang === "en-US" && s.search === "?lang=en" && kept,
     "the English flag switches in place and the address becomes ?lang=en", `${s.lang} ${s.search} reloaded=${!kept}`);
   await page.locator('[data-set-lang="he"]').first().click();
   s = await state(page);

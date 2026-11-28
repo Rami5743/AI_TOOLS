@@ -1,9 +1,10 @@
 ---
 name: bilingual-page
 description: >-
-  Makes a web page Hebrew and English, with Israeli and American flag buttons to
-  switch, a direct address for each language (the bare address is Hebrew,
-  ?lang=en is English) and Hebrew as the default. Use whenever a page is to be
+  Makes a web page Hebrew and American English, with two buttons to switch —
+  each a flag beside the language's own name — a direct address for each
+  language (the bare address is Hebrew, ?lang=en is English) and Hebrew as the
+  default. Use whenever a page is to be
   made bilingual, an English (or Hebrew) version is to be added to a page, a
   language switch or flags are to be added, or a page that shows both languages
   at once is to show one at a time — "make the page bilingual", "add English",
@@ -18,8 +19,12 @@ description: >-
 
 ## What the page does
 
-- Two flag buttons, Israeli then American, switch the language in place:
-  no reload, so scroll position and anything the visitor typed survive.
+- Two buttons, Hebrew first, switch the language in place: no reload, so
+  scroll position and anything the visitor typed survive. Each button is a
+  flag and the name of its language written in that language: the Israeli
+  flag with `עברית`, the American flag with `English`. The names never
+  change with the page's language — a visitor looking for their language
+  reads it in their language.
 - Every language has its own address. The bare address is Hebrew;
   `?lang=en` is English; `?lang=he` is accepted and means Hebrew. Switching
   rewrites the address with `history.replaceState`, so what is in the bar can
@@ -28,6 +33,8 @@ description: >-
 - The address alone decides the language. Nothing is remembered in
   `localStorage`: a link someone sends opens in the language it names, and the
   bare address is always Hebrew.
+- The English is American English, because the flag is American: see
+  below.
 - Only one language is visible at a time. The whole page turns: `lang` and
   `dir` on `<html>`, the title, the alignment, the order of a flex row.
 - Without JavaScript the page is Hebrew and complete.
@@ -44,13 +51,14 @@ Then mark up the content.
 
 **Every text twice.** Each piece of text the visitor reads is written as two
 siblings, `data-l="he"` and `data-l="en"`; the stylesheet hides the one that
-does not match. Put `lang="en"` on the English one as well, for screen readers
-and hyphenation.
+does not match. Put `lang="en-US"` on the English one as well, for screen
+readers, spell checkers and hyphenation; the script sets `<html lang>` to `he`
+or `en-US` to match.
 
 ```html
-<h1><span data-l="he">דף הגיטהב של רמי</span><span data-l="en" lang="en">Rami's GitHub page</span></h1>
+<h1><span data-l="he">דף הגיטהב של רמי</span><span data-l="en" lang="en-US">Rami's GitHub page</span></h1>
 <p data-l="he">שלום, …</p>
-<p data-l="en" lang="en">Hello, …</p>
+<p data-l="en" lang="en-US">Hello, …</p>
 ```
 
 Pair at the smallest element that holds the whole sentence: a paragraph pairs
@@ -77,7 +85,7 @@ one `href`.
 
 ```html
 <link rel="alternate" hreflang="he" href="https://example.github.io/page/">
-<link rel="alternate" hreflang="en" href="https://example.github.io/page/?lang=en">
+<link rel="alternate" hreflang="en-US" href="https://example.github.io/page/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://example.github.io/page/">
 ```
 
@@ -105,7 +113,20 @@ not assume either.
 
 ## Writing the two texts
 
-Each text is written in its own language, not translated word for word. For
+Each text is written in its own language, not translated word for word.
+
+The English is **American English**, everywhere on the page, to match the
+flag:
+
+- spelling: `color`, `center`, `organize`, `analyze`, `program`, `catalog`,
+  `gray`, `license` (noun and verb), `traveled`, `modeling`;
+- vocabulary: `math`, `apartment`, `cell phone`, `fall` (the season);
+- punctuation: double quotation marks, with a period or comma inside them;
+- dates: `November 28, 2026`; numbers with a period for the decimal point.
+
+Before publishing, search the English for the British forms
+(`colour`, `centre`, `-ise`, `-yse`, `-ogue`, `grey`, `travelled`, `maths`)
+and replace each one. For
 technical terms in Hebrew follow the `hebrew-terminology` skill: the accepted
 term only when certain of it, otherwise transliterate. The English is no
 longer than the Hebrew and says the same; a sentence that exists in only one of
@@ -121,8 +142,9 @@ node skills/bilingual-page/scripts/check_bilingual.js path/to/index.html
 ```
 
 It loads the page bare, with `?lang=en` and with `#en`, clicks both flags, and
-checks: the language and direction of each address; that every Hebrew text
-has an English twin; that nothing of the other language is visible; that the
+checks: the language and direction of each address, and that English is
+marked `en-US`; that each button shows the name of its language; that every
+Hebrew text has an English twin; that nothing of the other language is visible; that the
 title changes; that the flags switch in place and rewrite the address; that
 `aria-pressed` follows; that neither language scrolls sideways at phone width;
 and that no script error was thrown. Then take one screenshot of each language

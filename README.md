@@ -58,7 +58,7 @@ names a skill that does not exist.
 
 | Skill | What it does |
 | --- | --- |
-| `bilingual-page` | Makes a web page Hebrew and English, with flag buttons to switch, a direct address for each language, and Hebrew as the default. |
+| `bilingual-page` | Makes a web page Hebrew and American English, with buttons that show each language's flag and own name, a direct address for each language, and Hebrew as the default. |
 | `wikitext-files` | Saves wikitext — a Wikipedia page, template or table source — in a `.txt` file, with nothing in it but the markup, so it can be pasted straight into the wiki editor. |
 
 ## Using it from another repository
