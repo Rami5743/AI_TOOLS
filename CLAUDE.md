@@ -5,6 +5,21 @@ single **plugin** made of **skills**, plus one small hooks module. There is no
 application code here — a change to this repo is almost always adding, editing
 or removing a skill.
 
+## Loading these skills into a cloud session
+
+The owner's standing instruction is that a cloud session uses the skills of
+this repository. Load them like this:
+
+1. Call `add_repo` with owner `Rami5743`, repo `AI_TOOLS` and
+   `access: "read"`. Reading is all that loading needs. Asking for `push`
+   asks for more than the task needs, and such a request may be refused where
+   `read` would be granted. Ask for `push` only when the task is to change
+   this repository.
+2. Clone as the `add_repo` result says, then call `register_repo_root`.
+3. Report in one line that the skills are loaded.
+
+If the call is refused, say so in one line and leave the decision to the user.
+
 ## Layout
 
 ```
