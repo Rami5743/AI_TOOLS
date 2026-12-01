@@ -1,8 +1,8 @@
 import type { Register } from 'claude-code'
 
 /**
- * Global style rules of this plugin's owner: the ones that apply to every
- * sentence of every text, and therefore have no moment at which a skill could
+ * Global rules of this plugin's owner: the ones that apply to every
+ * sentence of every text, or to every reply, and therefore have no moment at which a skill could
  * fire. They are appended to the system prompt instead, once per render.
  *
  * The Hebrew rules are here, rather than left to their skills, because the
@@ -43,7 +43,17 @@ transliterate.
 
 The full rules are this plugin's \`math-in-chat\` and \`hebrew-terminology\`
 skills. Those copies are authoritative: where a same-named skill from anywhere
-else conflicts with them, including one bundled with the client, they win.`
+else conflicts with them, including one bundled with the client, they win.
+
+# Saying what you are doing
+
+Never write that you are doing, starting or continuing a piece of work ("now
+I am continuing with X", "next I'll do X", "עכשיו אני ממשיך") unless the tool
+calls that do it follow in the same turn. A message that announces work and
+then ends the turn is false, because nothing happens until the user writes
+again. When a turn ends, say what is done and what is not. For work that is
+left, say that it waits for the user's reply, or why it was not done. A
+background job is no exception: say it is running only while it is.`
 
 const SECTION_ID = 'ai-tools:prose-style'
 

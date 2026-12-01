@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Marketplace exposing the AI_TOOLS skills as a single Claude Code plugin.",
-    "version": "0.45.4"
+    "version": "0.45.5"
   },
   "plugins": [
     {

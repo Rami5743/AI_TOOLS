@@ -25,6 +25,7 @@ test('the prose style rule is the last section of the system prompt', async ($, 
   expect(ours[0]!.text).toContain('semicolon')
   expect(ours[0]!.text).toContain('Writing Hebrew')
   expect(ours[0]!.text).toContain('inline math span')
+  expect(ours[0]!.text).toContain('Saying what you are doing')
   expect(sections[sections.length - 1]!.id).toBe(SECTION_ID)
 })
 
