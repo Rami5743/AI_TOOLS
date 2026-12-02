@@ -35,7 +35,7 @@ skills/
     SKILL.md         # required: YAML frontmatter + body
     ...              # optional: references/, scripts/, assets/
 .github/
-  scripts/sync_manim.py   # keeps skills/manim-video and skills/hebrew-tts identical with AI_MANIM
+  scripts/sync_manim.py   # keeps skills/manim-video, hebrew-tts and recorded-narration identical with AI_MANIM
   scripts/check_readme_skills.py   # README.md lists every skill exactly once
   workflows/readme-skills.yml      # runs that check on every push
 README.md            # for people browsing the repo: one row per skill
@@ -166,16 +166,17 @@ Everything else is a skill under `skills/`. When in doubt, write the skill.
 Edit the section text in `hooks/register.ts`, keep `hooks/register.test.ts`
 passing, and bump the version as for a skill.
 
-## The mirrored skills: manim-video and hebrew-tts
+## The mirrored skills: manim-video, hebrew-tts and recorded-narration
 
-`skills/manim-video/` and `skills/hebrew-tts/` (the spoken Hebrew narration of
-such a video) exist, identical, in two repositories: this one and
-`Rami5743/AI_MANIM`, a plugin holding those two skills, with a page about
-manim-video. Either copy may be edited, from any session.
+`skills/manim-video/`, `skills/hebrew-tts/` (the spoken Hebrew narration of
+such a video) and `skills/recorded-narration/` (the user's own recorded
+narration put into such a video) exist, identical, in two repositories: this
+one and `Rami5743/AI_MANIM`, a plugin holding those three skills, with a page
+about manim-video. Either copy may be edited, from any session.
 
-**Rule: every change to `skills/manim-video/` or `skills/hebrew-tts/` is
-synced to the other repository in the same session, before the work is
-reported done.** Nothing
+**Rule: every change to `skills/manim-video/`, `skills/hebrew-tts/` or
+`skills/recorded-narration/` is synced to the other repository in the same
+session, before the work is reported done.** Nothing
 does it automatically. Do steps 1–8 above as for any skill, then:
 
 ```bash

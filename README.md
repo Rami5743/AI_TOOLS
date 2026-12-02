@@ -53,6 +53,7 @@ names a skill that does not exist.
 | --- | --- |
 | `manim-video` | Turns a narration script into an animated explainer video rendered with Manim, from cutting it into scenes to joining the rendered scenes. |
 | `hebrew-tts` | Makes a speech engine read Hebrew right: IPA with stress for Azure's Hebrew voices, timed to the subtitles, fixed word by word by ear. |
+| `recorded-narration` | Puts the user's own recorded narration into such a video: sorts the recordings into scenes, re-times each scene to the speech, shows the user in the first and last scene, and builds the whole video in their voice. |
 
 ### Web pages and wikis
 
