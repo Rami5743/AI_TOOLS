@@ -59,6 +59,7 @@ names a skill that does not exist.
 | Skill | What it does |
 | --- | --- |
 | `bilingual-page` | Makes a web page Hebrew and American English, with buttons that show each language's flag and own name, a direct address for each language, and Hebrew as the default. |
+| `wiki-family-tree` | Builds or restyles a Hebrew-Wikipedia family tree with the `{{תרשים}}` templates: toolbar parts with rounded junctions, background colours by field, a legend subpage, years, and a compact layout. |
 | `wikitext-files` | Saves wikitext — a Wikipedia page, template or table source — in a `.txt` file, with nothing in it but the markup, so it can be pasted straight into the wiki editor. |
 
 ## Using it from another repository
