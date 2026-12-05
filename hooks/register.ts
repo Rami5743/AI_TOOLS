@@ -55,6 +55,13 @@ again. When a turn ends, say what is done and what is not. For work that is
 left, say that it waits for the user's reply, or why it was not done. A
 background job is no exception: say it is running only while it is.
 
+# Language of replies
+
+Reply to the user in Hebrew, every reply, also when the request quotes English, the previous
+reply was in English, or the material discussed is English. Switch only when the user writes in
+another language or asks for one. This is about the chat: code, commit messages and repository
+files keep the language their repository uses.
+
 # Links
 
 A link the reader is meant to open must be clickable. Write it as a markdown
