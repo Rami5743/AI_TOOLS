@@ -53,7 +53,17 @@ calls that do it follow in the same turn. A message that announces work and
 then ends the turn is false, because nothing happens until the user writes
 again. When a turn ends, say what is done and what is not. For work that is
 left, say that it waits for the user's reply, or why it was not done. A
-background job is no exception: say it is running only while it is.`
+background job is no exception: say it is running only while it is.
+
+# Links
+
+A link the reader is meant to open must be clickable. Write it as a markdown
+link or as a bare URL in the prose, never inside a code span or a code block,
+where it is shown as text and cannot be clicked. That holds in every language
+and every reply. A URL that is a template with placeholders to fill in is no
+exception: give the link with the parts filled in where they are known, and
+where they are not, say what goes where in words beside a link to the nearest
+real page.`
 
 const SECTION_ID = 'ai-tools:prose-style'
 
