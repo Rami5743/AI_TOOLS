@@ -36,17 +36,37 @@ meant. They cost nothing when the renderer happens to be forgiving.
 A displayed formula goes on a line of its own, between `$$` and `$$`, with a blank
 line before and after. Inline notation goes in `\(` and `\)`.
 
-Nothing else works. In particular `\[ ... \]`, which this file recommended until
-2026-09-30 and which a reader's own stored preferences may still ask for, is **not**
-rendered: the whole block arrives as literal text, with a bare `[` and `]` where the
-delimiters were, because markdown consumes the backslash before the bracket as an
-escape. A single `$ ... $` for inline is not rendered either.
+Use exactly these two forms. What else was tested, and the result (eight labelled
+variants of one formula, 2026-12-07):
+
+| form | renders? |
+|---|---|
+| `$$ ... $$`, delimiters on their own lines | yes |
+| `$$ ... $$`, all on one line | yes |
+| `\[ ... \]`, all on one line | yes |
+| `\[` and `\]` on their own lines, formula between | **no** |
+| a fenced code block tagged `math` | yes |
+| `\( ... \)` inside an English paragraph | yes |
+| `$ ... $` inline | **no** |
+
+So `\[ ... \]` is not dead, but it works only when the whole display, both
+delimiters included, sits on one line. Split over lines, the block arrives as literal
+text, with a bare `[` and `]` where the delimiters were (markdown consumed the
+backslash as an escape) and with markdown applied inside it: underscores turn into
+emphasis and vanish, `\{` and `\;` lose their backslash. A reader's own stored
+preferences may say "display math in `\[ \]` on its own line"; satisfy that with the
+one-line form, or use `$$`, which works in both layouts. This file recommended the
+multi-line `\[` until 2026-09-30, and the stale copy of this skill installed in the
+user's settings still does: that copy is what produced the failures recorded here.
 
 This is the one rule here that is a property of the client rather than of markdown,
-so it is the one most likely to change again. It was established by sending one
-formula five ways and asking which arrived as mathematics. If a reader reports that
-displays have stopped working, run that test again — five one-line variants, each
-labelled — rather than guessing, and record the answer here.
+so it is the one most likely to change again. If a reader reports that displays have
+stopped working, run the test again: the same formula in each form of the table,
+each labelled with a number on its own line, plus one minimal display such as
+`\alpha+\beta` to tell "this formula fails" from "displays fail". Ask which numbers
+render, and record the answer here. Do not guess: on 2026-12-07 three successive
+guesses (an asterisk, `\bigl`, a vertical bar) were all wrong, and the cause was the
+line layout of the delimiters.
 
 The exception is LaTeX **code you are handing the user to paste** into their own
 document. That is source, not rendered output, and should follow whatever their
@@ -298,7 +318,8 @@ these have been seen in practice, and each destroys the block silently.
   superscript, the way the paper does: `B_{m}^{\mathbf{X},k}`, not
   `B^{\mathbf{X},k}_{m}`.
 - **A backslash before punctuation.** `\[` and `\]` are markdown escapes producing
-  the bare bracket, which is why rule 1 uses `$$`.
+  the bare bracket. A one-line `\[ ... \]` is recognised before that happens; a
+  multi-line one is not (rule 1). `$$` avoids the question.
 
 A block that fails for one of these looks exactly like a block that failed for any
 other reason — literal text. Diagnose by which characters are *missing* from what the
@@ -316,7 +337,8 @@ Before sending, scan for these, in rough order of how often they bite:
   `$$...$$` and a blank line on each side.
 - A multi-letter operator name written without a backslash: `ov`, `val`, `lev`.
 - A Hebrew paragraph whose first letter or digit is Latin — it will be left-aligned.
-- A `\[` anywhere: it does not render. Displays take `$$`.
+- A `\[` whose `\]` is not on the same line: it does not render. Use `$$`, or put the
+  whole display on one line.
 - A vertical bar inside a formula, or an underscore straight after `}` or `)`.
 - A macro from the paper's own style file inside a math span — `\cA`, `\cS`,
   `\bfT`, `\fg`, `\Z` — which fails the whole span. Search the reply for a
