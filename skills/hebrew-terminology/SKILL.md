@@ -110,6 +110,8 @@ was wrong.
 | `שיכון` | quiver | `קוויבר`. `שיכון` is an embedding, or a housing estate |
 | `מרכז־כפול` | cocenter | `קו־מרכז`, on the pattern of `קו־הומולוגיה` |
 | `ייצוג`, `תורת הייצוגים` | representation, representation theory | `הצגה`, `תורת ההצגות` |
+| `קבוצה` (for a group) | group, e.g. a homology group, a symmetry group | `חבורה`: `חבורת הומולוגיה`, `חבורת הסימטריות`. `קבוצה` is a set — keep it only where a set is meant |
+| `כדור`, `ספירה` | sphere (the surface) | `ספרה`, plural `ספרות` (e.g. `ספרות דנדלן`). `כדור` is the solid ball; `ספירה` is counting |
 
 Several patterns run through the table. The first four are ordinary Hebrew words
 carrying an unrelated everyday meaning — `אופי` is a personality, `מדד` is an
