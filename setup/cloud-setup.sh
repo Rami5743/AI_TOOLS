@@ -1,4 +1,4 @@
-# >>> AI_TOOLS
+# >>> AI_TOOLS by Rami5743
 # AI_TOOLS for Claude Code on the web, as a cloud environment's setup script.
 # In every new session it installs the ai-tools plugin (the skills) from the
 # public repository, and copies the plugin's always-on writing rules into
@@ -28,4 +28,4 @@ else
   echo "ai-tools: could not clone https://github.com/Rami5743/AI_TOOLS"
 fi
 true
-# <<< AI_TOOLS
+# <<< AI_TOOLS by Rami5743
