@@ -103,8 +103,9 @@ it, and to check what the paper quotes from elsewhere. Give it, and only it:
   way**, under the key the paper cites it by. Never point the auditor at that
   repository itself, which has notes and reports of its own.
 
-Public literature needs no copying. The auditor may read the user's library at
-the `sources/` folder of this repository, and the open web.
+Public literature needs no copying. The auditor may read the user's library,
+a checkout of the `bibliography` repository (see **find-citation**), and the
+open web.
 
 ## Step 4 — run the auditor
 
@@ -116,7 +117,7 @@ The brief states, and these are the parts that are easy to leave out:
 
 - Follow `math-audit`'s `SKILL.md`, read in full before starting. If a file
   that skill names is missing, build the equivalent and say so in the report.
-- **The read allowlist**: the copy, this repository's skills and `sources/`,
+- **The read allowlist**: the copy, this repository's skills, the checkout of `bibliography`,
   the agent's own scratch directory, the open web. And the **ban**, by name:
   the paper's repository and any other repository of the author's. If a tool
   result shows content from a banned path anyway, ignore it and say so.

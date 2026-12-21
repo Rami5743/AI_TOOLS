@@ -85,7 +85,8 @@ one, named the way its neighbours are named.
 
 This is where a wrong answer does the most damage.
 
-Follow the **find-citation** skill: the user's `sources/` library first, then the
+Follow the **find-citation** skill: the user's library (the `bibliography`
+repository) first, then the
 paper's own bibliography, then the open repositories.
 
 - **The source is read before it is cited.** Open the PDF, find the statement,
@@ -139,7 +140,7 @@ them. **Verify by reading the generated `.bbl`**, which is what the paper
 prints, not the `.bib`, which is what you wrote.
 
 Entries are edited in the paper's `.bib`. If the user keeps a central library
-(the `sources/` folder of `AI_TOOLS`, see **find-citation**), say which of its
+(the `bibliography` repository, see **find-citation**), say which of its
 entries are stale too; updating it is a separate, offered change.
 
 ## 6. When you are not sure: the guess goes beside the `??`

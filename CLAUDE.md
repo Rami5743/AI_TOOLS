@@ -60,14 +60,12 @@ skills/
   scripts/check_readme_skills.py   # README.md lists every skill exactly once
   workflows/readme-skills.yml      # runs that check on every push
 README.md            # for people browsing the repo: one row per skill
-sources/             # the owner's library of references, used by find-citation
-  sources.bib        # every reference of the owner's projects, one entry each
-  pdf/               # PDFs of references, one copy each, named <key>_...
-  README.md          # how it was built, key aliases, catalog of pdf/
 ```
 
-The repository is private because `sources/pdf/` holds copyrighted books and
-papers. Never make it public while that folder exists.
+The owner's library of references (`sources.bib`, the PDFs and their catalog),
+which `find-citation` reads first, is not here: it is the private repository
+`Rami5743/bibliography`, because its PDFs are copyrighted. Never add a PDF of
+a book or a paper to this repository, so that it can stay public.
 
 The repo is both the marketplace and the plugin: `marketplace.json` points at
 `"source": "./"`, so the plugin is the repository root, `plugin.json` picks up
@@ -130,8 +128,7 @@ alone — no manifest field names it.
    checks**. Those are about submitting the plugin to the public catalog, not
    about this repository: they do not change the result, they fail the command
    only under `--profile directory`, and this plugin is not submitted anywhere
-   — it is private, `sources/pdf/` makes it unpublishable, and consumers pull
-   it by git ref. Two of them are expected and are to be left alone:
+   — consumers pull it by git ref. Two of them are expected and are to be left alone:
    `LICENSE_MISSING` and `ICON_MISSING`. Anything else in that block is new
    and worth reading once.
 
@@ -260,7 +257,7 @@ three validations and the README check.
   `.github/workflows/readme-skills.yml` runs it again on every push, so a
   missed row shows as a failed check on GitHub.
 - Do not commit anything that is not part of a skill, the hooks module, a
-  manifest, the `sources/` library, the manim-video sync
+  manifest, the manim-video sync
   (`.github/scripts/sync_manim.py`), the README check
   (`.github/scripts/check_readme_skills.py` and
   `.github/workflows/readme-skills.yml`), `README.md`, or `.gitignore`.

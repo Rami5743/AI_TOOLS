@@ -10,7 +10,7 @@ description: >-
   statement in a paper, whenever the user asks to find a reference, a citation,
   "where is this proved", "is this known", "find the paper that", "get me the
   bibtex", or asks to replace a proof by a citation. Always looks first in the
-  user's own library, the `sources/` folder of the AI_TOOLS repository. Also invoked by fill-proofs
+  user's own library, the private repository `Rami5743/bibliography`. Also invoked by fill-proofs
   and math-audit before a proof is written or a gap is reported.
 ---
 
@@ -48,14 +48,14 @@ Write down, before searching:
 
 ## Step 2 — Find candidate sources
 
-**First, the user's library.** The `sources/` folder at the root of the
-AI_TOOLS repository holds every reference the user's projects use:
-`sources.bib` (one BibTeX file, one entry per work), `pdf/` (the PDFs, one copy
-each, named `<key>_...`), and `README.md` (the catalog: key, reference, file,
-and the known caveats — an edition or a draft that differs from the bib entry).
-Find it at `../../sources/` from this skill's directory, or in a checkout of
-AI_TOOLS (e.g. `/home/user/AI_TOOLS/sources/`); prefer the checkout, since
-additions are committed there. Then:
+**First, the user's library.** The private repository `Rami5743/bibliography`
+holds every reference the user's projects use: `sources.bib` (one BibTeX file,
+one entry per work), `pdf/` (the PDFs, one copy each, named `<key>_...`), and
+`README.md` (the catalog: key, reference, file, and the known caveats — an
+edition or a draft that differs from the bib entry). Use a checkout of it
+(e.g. `/home/user/bibliography/`). If the session has none, attach it
+(`add_repo`, owner `Rami5743`, repo `bibliography`) and clone it; if that is
+refused, say so in one line and go on to the other sources. Then:
 
 - `grep -i` in `sources.bib` for the names, the key words of the statement, and
   the likely authors;
@@ -127,12 +127,12 @@ at the place of use a marked placeholder in the project's comment style — e.g.
 otherwise a `% TODO citation pending` comment — and continue. When the file
 arrives, read the statement and replace the placeholder.
 
-Uploaded papers go into the library: add the PDF to `sources/pdf/` and its
-entry to `sources/sources.bib`, following "Adding to the library" in
-`sources/README.md` (check for duplicates by MD5, title and DOI first), and
-commit to AI_TOOLS. Before pushing a PDF, check that the AI_TOOLS repository is
-private (`list_repos` shows its visibility); if it is public, keep the PDF out
-and tell the user. Never commit an uploaded paper to the repository of the
+Uploaded papers go into the library: add the PDF to `pdf/` and its entry to
+`sources.bib` in the `bibliography` repository, following "Adding to the
+library" in its `README.md` (check for duplicates by MD5, title and DOI first),
+and commit there. Before pushing a PDF, check that the `bibliography`
+repository is private (`list_repos` shows its visibility); if it is public,
+keep the PDF out and tell the user. Never put a PDF in AI_TOOLS. Never commit an uploaded paper to the repository of the
 paper being written.
 
 ## Step 5 — Check the statement, then cite
@@ -153,10 +153,10 @@ Write the citation in the paper's house style — typically
 for a specific statement.
 
 Add the entry to the project's `.bib`, matching the style of the existing
-entries and their key convention. If the work is in `sources/sources.bib`, copy
-that entry and its key; otherwise take the BibTeX from Crossref (by DOI), from
-MathSciNet or zbMATH, or from arXiv — never write it from memory — and add it to
-`sources/sources.bib` as well. Check that the key is not already there under
+entries and their key convention. If the work is in the library's
+`sources.bib`, copy that entry and its key; otherwise take the BibTeX from
+Crossref (by DOI), from MathSciNet or zbMATH, or from arXiv — never write it
+from memory — and add it to the library's `sources.bib` as well. Check that the key is not already there under
 another name.
 
 ## Report
