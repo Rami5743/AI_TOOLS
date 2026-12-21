@@ -7,16 +7,37 @@ or removing a skill.
 
 ## Loading these skills into a cloud session
 
-The owner's standing instruction is that a cloud session uses the skills of
-this repository. Load them like this:
+The owner's standing instruction is that a cloud session uses the skills and
+the always-on rules (`hooks/`) of this repository.
+
+**The normal way.** The owner's default cloud environment has a setup script
+that, before Claude starts, installs this repository as a plugin at user scope
+whenever the session has it among its repositories:
+
+```bash
+claude plugin marketplace add ./AI_TOOLS && claude plugin install ai-tools@ai-tools
+```
+
+So a session started with this repository selected next to the working one has
+everything from its first turn. Check with `claude plugin list`: it shows
+`ai-tools@ai-tools` at user scope.
+
+**When the session started without it.** Attaching the repository mid-session
+does not load the plugin: `register_repo_root` loads a repository's plugins
+only when the session started in the folder that holds the checkouts, and
+neither it nor a mid-session `claude plugin install` brings the always-on
+rules into the running session. Then:
 
 1. Call `add_repo` with owner `Rami5743`, repo `AI_TOOLS` and
-   `access: "read"`. Reading is all that loading needs. Asking for `push`
-   asks for more than the task needs, and such a request may be refused where
-   `read` would be granted. Ask for `push` only when the task is to change
-   this repository.
-2. Clone as the `add_repo` result says, then call `register_repo_root`.
-3. Report in one line that the skills are loaded.
+   `access: "read"`. Ask for `push` only when the task is to change this
+   repository.
+2. Clone as the `add_repo` result says. Call `register_repo_root` only if it
+   says it can load the repository's plugins; otherwise read the skills you
+   need from `skills/` directly, and read the rules in `hooks/register.ts` and
+   follow them.
+3. Tell the user in one line that the always-on rules are not active in this
+   session, and that selecting this repository when starting the next session
+   loads them.
 
 If the call is refused, say so in one line and leave the decision to the user.
 
