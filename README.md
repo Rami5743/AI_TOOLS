@@ -11,6 +11,10 @@ is superseded by the copy here: where the two conflict, the file in this
 repository is the one to follow. Each `SKILL.md` says so at the top, so the
 rule travels with the file.
 
+## Using the skills in Claude Code on the web
+
+[This page](https://rami5743.github.io/AI_TOOLS/) has a prompt that adds the skills to your default cloud environment, so that every new session has them.
+
 ## Skills
 
 Every skill in `skills/` has exactly one row here.

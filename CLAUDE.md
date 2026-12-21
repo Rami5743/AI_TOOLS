@@ -29,9 +29,16 @@ So every session has everything from its first turn. Check with
 `claude plugin list` (it shows `ai-tools@ai-tools` at user scope) and with
 `~/.claude/CLAUDE.md` (it holds the rules).
 
-The script finds the rules by the literal `` const PROSE_STYLE = ` `` and the
-closing backtick at the end of a line. Keep that constant's name and shape, or
-change the setup script in the same step.
+Anyone else uses `setup/cloud-setup.sh`, installed through the prompt on the
+Pages page `index.html` (https://rami5743.github.io/AI_TOOLS/). It does the
+same with the public repository, and leaves out the section "Language of
+replies", which is the owner's own.
+
+Both scripts find the rules by the literal `` const PROSE_STYLE = ` `` and the
+closing backtick at the end of a line, and `cloud-setup.sh` also by the heading
+`# Language of replies`. Keep that constant's name and shape and that heading,
+or change both scripts in the same step. The page is bilingual and follows the
+`bilingual-page` skill: run its check after changing the page.
 
 **When it did not run** (another environment, or `claude plugin list` shows no
 `ai-tools`): read the skills you need from `skills/` of a checkout (attach
@@ -58,6 +65,9 @@ skills/
   scripts/check_readme_skills.py   # README.md lists every skill exactly once
   workflows/readme-skills.yml      # runs that check on every push
 README.md            # for people browsing the repo: one row per skill
+index.html           # GitHub Pages: how anyone adds these skills to Claude Code on the web
+.nojekyll            # serve the repository as is, without Jekyll
+setup/cloud-setup.sh # the general setup script that page installs
 ```
 
 The owner's library of references (`sources.bib`, the PDFs and their catalog),
@@ -255,7 +265,8 @@ three validations and the README check.
   `.github/workflows/readme-skills.yml` runs it again on every push, so a
   missed row shows as a failed check on GitHub.
 - Do not commit anything that is not part of a skill, the hooks module, a
-  manifest, the manim-video sync
+  manifest, the general setup script (`setup/cloud-setup.sh`), the Pages page
+  (`index.html`, `.nojekyll`), the manim-video sync
   (`.github/scripts/sync_manim.py`), the README check
   (`.github/scripts/check_readme_skills.py` and
   `.github/workflows/readme-skills.yml`), `README.md`, or `.gitignore`.
