@@ -11,35 +11,33 @@ The owner's standing instruction is that a cloud session uses the skills and
 the always-on rules (`hooks/`) of this repository.
 
 **The normal way.** The owner's default cloud environment has a setup script
-that, before Claude starts, installs this repository as a plugin at user scope
-whenever the session has it among its repositories:
+that runs before Claude starts, in every session, whatever its repositories:
 
-```bash
-claude plugin marketplace add ./AI_TOOLS && claude plugin install ai-tools@ai-tools
-```
+1. It takes the session's checkout of this repository if there is one, and
+   otherwise clones the public repository into `/opt/ai_tools`.
+2. It installs that copy as a plugin at user scope
+   (`claude plugin marketplace add <dir> && claude plugin install ai-tools@ai-tools`),
+   which brings the skills.
+3. It copies the text of `PROSE_STYLE` in `hooks/register.ts` into
+   `~/.claude/CLAUDE.md`, between the markers `<!-- ai-tools rules -->` and
+   `<!-- /ai-tools rules -->`. This is needed because a cloud session, where
+   the organization manages Claude Code, skips the `prompt.compose` hook of a
+   plugin the user installed: the plugin's skills load there, its always-on
+   rules do not.
 
-So a session started with this repository selected next to the working one has
-everything from its first turn. Check with `claude plugin list`: it shows
-`ai-tools@ai-tools` at user scope.
+So every session has everything from its first turn. Check with
+`claude plugin list` (it shows `ai-tools@ai-tools` at user scope) and with
+`~/.claude/CLAUDE.md` (it holds the rules).
 
-**When the session started without it.** Attaching the repository mid-session
-does not load the plugin: `register_repo_root` loads a repository's plugins
-only when the session started in the folder that holds the checkouts, and
-neither it nor a mid-session `claude plugin install` brings the always-on
-rules into the running session. Then:
+The script finds the rules by the literal `` const PROSE_STYLE = ` `` and the
+closing backtick at the end of a line. Keep that constant's name and shape, or
+change the setup script in the same step.
 
-1. Call `add_repo` with owner `Rami5743`, repo `AI_TOOLS` and
-   `access: "read"`. Ask for `push` only when the task is to change this
-   repository.
-2. Clone as the `add_repo` result says. Call `register_repo_root` only if it
-   says it can load the repository's plugins; otherwise read the skills you
-   need from `skills/` directly, and read the rules in `hooks/register.ts` and
-   follow them.
-3. Tell the user in one line that the always-on rules are not active in this
-   session, and that selecting this repository when starting the next session
-   loads them.
-
-If the call is refused, say so in one line and leave the decision to the user.
+**When it did not run** (another environment, or `claude plugin list` shows no
+`ai-tools`): read the skills you need from `skills/` of a checkout (attach
+`Rami5743/AI_TOOLS` with `add_repo` and `access: "read"` if the session has
+none), read the rules in `hooks/register.ts` and follow them, and tell the user
+in one line that they were not loaded automatically.
 
 ## Layout
 
