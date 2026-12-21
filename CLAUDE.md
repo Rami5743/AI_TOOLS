@@ -163,6 +163,11 @@ A rule belongs here only if **all** of these hold:
 
 Everything else is a skill under `skills/`. When in doubt, write the skill.
 
+The one exception is a rule of conduct the owner has asked to hold in every
+session, because a skill carrying it was not invoked at the moment it was
+needed: saying what you are doing, and installing missing software instead of
+reporting it missing. Such a rule also goes here, short.
+
 Edit the section text in `hooks/register.ts`, keep `hooks/register.test.ts`
 passing, and bump the version as for a skill.
 
