@@ -73,6 +73,23 @@ command has actually failed, and quote its error. For LaTeX:
 
 apt-get install -y texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-pictures texlive-fonts-recommended texlive-science texlive-plain-generic latexmk
 
+# Heavy computations
+
+A computation that takes more than a few minutes runs in the background, next
+to others when the machine has room for them. A computation that is wanted
+later, by you or by the user, never replaces one that is running: it goes into
+a queue and starts right after the running ones.
+
+Do not stop a running computation without an explicit instruction from the
+user. The one exception is a run that has used less than 5% of its estimated
+time. The order of the queue is yours to change at any time, by whatever
+priorities make sense, because nothing in it has started.
+
+Divide a long computation into stages where possible, and save the state after
+each stage, so that a run can be resumed from there. Each stage is then an
+entry of its own in the queue, and a more important computation can come in
+between two stages without anything being lost or stopped.
+
 # Links
 
 A link the reader is meant to open must be clickable. Write it as a markdown
