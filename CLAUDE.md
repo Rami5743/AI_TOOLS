@@ -31,13 +31,13 @@ So every session has everything from its first turn. Check with
 
 Anyone else uses `setup/cloud-setup.sh`, installed through the prompt on the
 Pages page `index.html` (https://rami5743.github.io/AI_TOOLS/). It does the
-same with the public repository, and leaves out the section "Language of
-replies", which is the owner's own.
+same with the public repository, and leaves out the sections "Language of
+replies" and "Git branches", which are the owner's own.
 
 Both scripts find the rules by the literal `` const PROSE_STYLE = ` `` and the
-closing backtick at the end of a line, and `cloud-setup.sh` also by the heading
-`# Language of replies`. Keep that constant's name and shape and that heading,
-or change both scripts in the same step. The page is bilingual and follows the
+closing backtick at the end of a line, and `cloud-setup.sh` also by the headings
+`# Language of replies` and `# Git branches`. Keep that constant's name and
+shape and those headings, or change both scripts in the same step. The page is bilingual and follows the
 `bilingual-page` skill: run its check after changing the page.
 
 **When it did not run** (another environment, or `claude plugin list` shows no
@@ -191,8 +191,8 @@ Everything else is a skill under `skills/`. When in doubt, write the skill.
 
 The one exception is a rule of conduct the owner has asked to hold in every
 session, because a skill carrying it was not invoked at the moment it was
-needed: saying what you are doing, and installing missing software instead of
-reporting it missing. Such a rule also goes here, short.
+needed: saying what you are doing, installing missing software instead of
+reporting it missing, and choosing the git branch to work on. Such a rule also goes here, short.
 
 Edit the section text in `hooks/register.ts`, keep `hooks/register.test.ts`
 passing, and bump the version as for a skill.

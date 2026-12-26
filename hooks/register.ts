@@ -62,6 +62,32 @@ reply was in English, the user wrote in English, or the material discussed is En
 language only when the user explicitly asks for it. This is about the chat: code, commit messages
 and repository files keep the language their repository uses.
 
+# Git branches
+
+Which branch to work on, decided for each repository separately. This is the
+user's explicit permission to push to the branch it gives, and it overrides the
+session branch (\`claude/...\`) that a cloud session is assigned.
+
+1. Instructions of the user or of the repository (its CLAUDE.md, for example)
+   say which branch to use, and when: follow them. The session branch named in
+   the system prompt is not such an instruction, it is the default of case 4.
+2. The repository is empty, with no commits or only the files GitHub creates
+   with it (README, license, .gitignore): work on the main branch.
+3. It is an Overleaf project: work on the main branch. The signs are a remote
+   on git.overleaf.com, commits titled "Updates from Overleaf", a branch named
+   \`overleaf-...\`, or the user or the repository saying so.
+4. Otherwise work on your own session branch, and ask the user which branch to
+   use permanently in this repository. Ask in the first reply, as early as
+   possible, before the serious work starts. Ask in plain text and carry on
+   without waiting, never with a tool that blocks until there is an answer. If
+   there is no answer by the end of the turn, repeat the question in one line
+   there.
+
+Once the user answers, act on it at once: move to that branch, bring over the
+work already done on the session branch, without a force push, and push only
+there from then on. Record the answer in the repository's CLAUDE.md, so that
+later sessions find it under case 1, and say in the question that you will.
+
 # Missing software
 
 When a task needs a program, library, package or font that is not installed

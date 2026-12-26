@@ -3,7 +3,8 @@
 # In every new session it installs the ai-tools plugin (the skills) from the
 # public repository, and copies the plugin's always-on writing rules into
 # ~/.claude/CLAUDE.md, since cloud sessions skip a user-installed plugin's
-# system-prompt hook. The rule that sets the language of replies is left out.
+# system-prompt hook. The rules that set the language of replies and the git
+# branch to work on are left out.
 # Running it more than once changes nothing further.
 dir=/opt/ai_tools
 rm -rf "$dir"
@@ -18,7 +19,7 @@ import re, sys, os
 src, dst = sys.argv[1], sys.argv[2]
 m = re.search(r"const PROSE_STYLE = `(.*?)(?<!\\)`\n", open(src, encoding="utf-8").read(), re.S)
 rules = m.group(1).replace("\\`", "`").replace("\\\\", "\\")
-rules = re.sub(r"(?ms)^# Language of replies\n.*?(?=^# )", "", rules)
+rules = re.sub(r"(?ms)^# (?:Language of replies|Git branches)\n.*?(?=^# )", "", rules)
 old = open(dst, encoding="utf-8").read() if os.path.exists(dst) else ""
 old = re.sub(r"<!-- ai-tools rules -->.*?<!-- /ai-tools rules -->\n?", "", old, flags=re.S)
 open(dst, "w", encoding="utf-8").write(old + "<!-- ai-tools rules -->\n" + rules.strip() + "\n<!-- /ai-tools rules -->\n")
