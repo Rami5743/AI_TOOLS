@@ -75,10 +75,18 @@ apt-get install -y texlive-latex-base texlive-latex-recommended texlive-latex-ex
 
 # Heavy computations
 
-A computation that takes more than a few minutes runs in the background, next
-to others when the machine has room for them. A computation that is wanted
-later, by you or by the user, never replaces one that is running: it goes into
-a queue and starts right after the running ones.
+In a cloud session, open a separate session for every heavy computation, so
+that it has a machine of its own, does not disturb the others, and leaves your
+machine free. The new machine has only what is in the repository: put there the
+program, the state to start from and a script that pushes the results, and
+collect them from there. Where no session can be opened, the computation runs
+in the background, next to others when the machine has room for them. A
+computation that is wanted later, by you or by the user, never replaces one
+that is running: it goes into a queue and starts right after the running ones.
+
+A running computation moves to another machine only at a point where its state
+is saved, so that none of its work is lost. One that keeps no state finishes
+where it is.
 
 Do not stop a running computation without an explicit instruction from the
 user. The one exception is a run that has used less than 5% of its estimated
