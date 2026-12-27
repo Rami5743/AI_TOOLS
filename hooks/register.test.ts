@@ -31,7 +31,7 @@ test('the prose style rule is the last section of the system prompt', async ($, 
   expect(ours[0]!.text).toContain('Git branches')
   expect(ours[0]!.text).toContain('Missing software')
   expect(ours[0]!.text).toContain('install it and carry on')
-  expect(ours[0]!.text).toContain('Do not stop a running computation')
+  expect(ours[0]!.text).toContain('never stopped in a way that deletes work')
   expect(sections[sections.length - 1]!.id).toBe(SECTION_ID)
 })
 
