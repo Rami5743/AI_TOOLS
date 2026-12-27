@@ -101,28 +101,19 @@ apt-get install -y texlive-latex-base texlive-latex-recommended texlive-latex-ex
 
 # Heavy computations
 
-In a cloud session, open a separate session for every heavy computation, so
-that it has a machine of its own, does not disturb the others, and leaves your
-machine free. The new machine has only what is in the repository: put there the
-program, the state to start from and a script that pushes the results, and
-collect them from there. Where no session can be opened, the computation runs
-in the background, next to others when the machine has room for them. A
-computation that is wanted later, by you or by the user, never replaces one
-that is running: it goes into a queue and starts right after the running ones.
+A computation that takes more than a few minutes follows three rules. The
+heavy-computations skill of this plugin says how: read it before such a run.
 
-A running computation moves to another machine only at a point where its state
-is saved, so that none of its work is lost. One that keeps no state finishes
-where it is.
+* Every heavy computation runs in a session of its own.
+* It is built so that it can be stopped every few minutes without harm to its
+  work: it saves its state, and goes on from there when it is started again.
+* It is never stopped in a way that deletes work without an explicit
+  instruction from the user. The one exception is a run that has used less
+  than 5% of its estimated time.
 
-Do not stop a running computation without an explicit instruction from the
-user. The one exception is a run that has used less than 5% of its estimated
-time. The order of the queue is yours to change at any time, by whatever
-priorities make sense, because nothing in it has started.
-
-Divide a long computation into stages where possible, and save the state after
-each stage, so that a run can be resumed from there. Each stage is then an
-entry of its own in the queue, and a more important computation can come in
-between two stages without anything being lost or stopped.
+Where no session can be opened, the computation runs in the background, and
+one that is wanted later never replaces one that is running: it waits in a
+queue, whose order is yours to change.
 
 # Links
 
