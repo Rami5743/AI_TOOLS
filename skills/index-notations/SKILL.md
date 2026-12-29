@@ -92,6 +92,44 @@ This holds whether or not the concept is the paper's own, and whatever the paper
 does elsewhere: an existing mark on a merely-mentioned concept is a mistake to
 fix, not a practice to follow.
 
+### An operator is marked without its operand
+
+When what is defined is an operator, or a symbol used like one, the mark holds
+the operator alone. A symbol is used like an operator when the sentence defines
+it for every object of some kind and the symbol carries that object with it, as
+a subscript, as a superscript or as an argument in brackets. The object is the
+operand. It is a variable of the sentence and not what the sentence defines, so
+it stays outside the mark:
+
+- "denote by $\chi_\pi$ its character" is marked `\mdef[nchi]{\chi}_\pi`, and
+  not `\mdef[nchipi]{\chi_\pi}`.
+- "the level $\lev(f)$ of $f$" is marked `\mdef[nlev]{\lev}(f)`.
+- "there is a constant $r_\pi$ such that …", said for every $\pi$, is marked
+  `\mdef[nrpi][r_\pi]{r}_\pi`.
+
+The name follows the mark: `nchi`, not `nchipi`.
+
+The index entry is then the operator, by the plain form. Give the entry with
+its operand, in the second optional argument, only where the bare symbol cannot
+serve as an entry: the same letter is another notation of the paper, or it
+stands for several other things in it, as $C$ does in a paper full of constants
+and $R$ does beside a function called $R$.
+
+Two things look like an operand and are not:
+
+- **The index of a family**, the $n$ of `G^0_n`. The family is marked whole, and
+  its other members are linked as `\nGzeron[G^0_{Nk}]` (see link-notations).
+- **A script that belongs to the name of one fixed object**: `\mu_G` for the
+  Haar measure fixed on the group $G$ of the paper, `G_0`, `C_\Xi`. Nothing
+  varies there, and the whole symbol is the notation.
+
+A script typed after the closing brace of the mark is attached by TeX to an
+empty nucleus and not to the letter before it. The italic correction of that
+letter is therefore added in front of the script, which lands a fraction of a
+point to the right of its place in the unmarked formula: nothing for $\chi_\pi$,
+0.9pt for $C_m$ in Latin Modern. This is expected, and it is the only way a
+mark may move the text (§6).
+
 ## 3. What not to mark
 
 - **A name mentioned without being defined and without a reference.** "…is
@@ -134,6 +172,9 @@ the paper does not treat as notation.
 - Apply the edits with a script that matches each target as an **exact string**
   and aborts if the string does not occur exactly once. Hand-editing dozens of
   sites, or `sed` on loose patterns, silently hits the wrong occurrence.
+- An existing mark that holds an operator together with its operand (§2) is
+  narrowed to the operator, its name is shortened to match, and the uses of the
+  old name are renamed in the same step.
 - If, while sweeping, you find an existing mark on the wrong thing — the paper
   says "Pulling back to `\tdef{$A_{\bfT}$}` we get $\Lambda^+(A_{\bfT})$" when
   what is being defined is $\Lambda^+(A_\bfT)$ — fix it and say so in your report.
@@ -141,8 +182,10 @@ the paper does not treat as notation.
 
 ## 6. Verify
 
-The typeset text must not move. Compile the base commit and the edited file
-separately and compare:
+The typeset text must not move, with one exception: a script that follows the
+mark of an operator (§2) shifts right by the italic correction of the operator,
+less than a point. Compile the base commit and the edited file separately and
+compare:
 
 ```
 git show HEAD:main.tex > /tmp/base/main.tex   # plus the .sty and .bib

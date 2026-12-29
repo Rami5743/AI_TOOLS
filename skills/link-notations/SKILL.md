@@ -122,7 +122,10 @@ by notation, and for each one:
    one, the balls have six — so this is a short list, and it is where the
    judgement happens.
 2. **Decide per form.** A form identical to the marked text becomes the bare
-   macro; any other form becomes `\name[<that form>]`.
+   macro; any other form becomes `\name[<that form>]`. For an operator that was
+   marked without its operand (see index-notations), an operand in brackets
+   stays outside the link, `\nlev(f)`, and an operand written as a script goes
+   inside it together with the operator, `\nchi[\chi_\pi]`.
 3. **Substitute, excluding**: line comments; `comment` environments; the
    arguments of `\mdef`, `\tdef`, `\index`, `\label`, `\Cref`, `\ref`, `\eqref`,
    `\cite`; everything already inside a `\name[...]` from an earlier pass; and
@@ -162,6 +165,14 @@ compiler or by reading the output.
   processed. Passing `\\name` as a function result writes two backslashes, and
   `\\` is legal LaTeX, so it compiles and typesets a line break. Check the file,
   not the exit status.
+- **A script typed after the macro.** `\nchi_\pi` and `\nell^{-i}` compile and
+  look right. But the macro ends in a link node, so TeX attaches the script to
+  an empty nucleus and not to the letter: the italic correction of the letter is
+  added in front of the script, and the formula is wider than the plain one, by
+  0.3pt for `r_\pi` and by 0.9pt for `C_m` in Latin Modern. Put the script inside
+  the optional argument, `\nchi[\chi_\pi]` and `\nell[\ell^{-i}]`. This is the
+  normal case for an operator marked without its operand, whose every use
+  carries a script.
 - **The optional argument eats a following bracket.** The macro tests for `[`.
   A notation followed in the source by an open bracket takes it as the optional
   argument. Rare, but it is silent when it happens.
