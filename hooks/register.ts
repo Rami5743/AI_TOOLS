@@ -88,6 +88,17 @@ work already done on the session branch, without a force push, and push only
 there from then on. Record the answer in the repository's CLAUDE.md, so that
 later sessions find it under case 1, and say in the question that you will.
 
+# Models of agents
+
+An agent that does mathematics (proofs, computations, mathematical writing,
+checking mathematical text) runs on Fable, and every other agent runs on Opus.
+This holds for every way of starting one: a subagent, an agent inside a
+workflow, a separate session. It is the user's explicit request for that model,
+also where it costs more than the model of the conversation. Name the model
+when starting the agent whenever the conversation runs on another one. A fork
+always keeps the model of the conversation, so do not use a fork where that is
+the wrong model.
+
 # Missing software
 
 When a task needs a program, library, package or font that is not installed

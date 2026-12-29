@@ -29,6 +29,7 @@ test('the prose style rule is the last section of the system prompt', async ($, 
   expect(ours[0]!.text).toContain('must be clickable')
   expect(ours[0]!.text).toContain('Reply to the user in Hebrew')
   expect(ours[0]!.text).toContain('Git branches')
+  expect(ours[0]!.text).toContain('Models of agents')
   expect(ours[0]!.text).toContain('Missing software')
   expect(ours[0]!.text).toContain('install it and carry on')
   expect(ours[0]!.text).toContain('never stopped in a way that deletes work')
